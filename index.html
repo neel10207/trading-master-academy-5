@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Mastery Academy — Options & Swing</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #141824;
+      --muted: #5c657d;
+      --border: #e1e6f0;
+      --opt: #4f46e5;
+      --opt-soft: #eef2ff;
+      --swing: #059669;
+      --swing-soft: #ecfdf5;
+      --calc: #d97706;
+      --calc-soft: #fffbeb;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(20, 24, 36, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 42%, #ecfdf5 78%, #fffbeb 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #059669 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
+    .btn-swing { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; }
+    .btn-calc { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 46px;
+      width: 260px;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 16px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
+      padding: 7px;
+      z-index: 80;
+    }
+    .menu-dropdown.open { display: block; }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .menu-item:hover { background: #eef2ff; }
+    .menu-divider { height: 1px; background: var(--border); margin: 5px 0; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 64px; }
+    .home-stack { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+
+    .course-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .course-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(20, 24, 36, 0.12); }
+    .course-card.opt { background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%); border-left: 7px solid var(--opt); }
+    .course-card.swing { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-left: 7px solid var(--swing); }
+    .calc-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-left: 7px solid var(--calc);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .calc-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(217, 119, 6, 0.16); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill-opt { height: 100%; background: linear-gradient(90deg, #4f46e5, #8b5cf6); border-radius: 999px; }
+    .progress-fill-swing { height: 100%; background: linear-gradient(90deg, #059669, #14b8a6); border-radius: 999px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .badge-opt { background: var(--opt-soft); color: var(--opt); border: 1px solid #c7d2fe; }
+    .badge-swing { background: var(--swing-soft); color: var(--swing); border: 1px solid #a7f3d0; }
+    .badge-calc { background: #fde68a; color: #92400e; border: 1px solid #f59e0b; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .breadcrumb button {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .part-box, .lesson-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 17px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .part-box:hover, .lesson-box:hover { border-color: var(--opt); transform: translateY(-1px); }
+
+    .chart-wrap {
+      background: #0f172a;
+      border: 1.5px solid #334155;
+      border-radius: 15px;
+      padding: 13px;
+      margin: 14px 0;
+    }
+    .chart-title { color: #e2e8f0; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    canvas.chart-canvas { width: 100%; height: 220px; display: block; border-radius: 8px; }
+
+    .callout {
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      border-left: 5px solid var(--opt);
+      background: #f5f7ff;
+    }
+    .callout.green { border-left-color: var(--swing); background: #effdf6; }
+    .callout.amber { border-left-color: var(--calc); background: #fffbeb; }
+    .callout.red { border-left-color: var(--danger); background: #fef2f2; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: #eef2ff; color: #1e1b4b; font-weight: 800; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field { margin-bottom: 12px; }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 13px; box-shadow: var(--shadow); }
+    .stat-val { font-size: 1.25rem; font-weight: 900; margin-top: 2px; }
+    .pos { color: var(--swing); }
+    .neg { color: var(--danger); }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" data-action="go-home">
+      <span>⚡</span>
+      <span>Trading Mastery</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn" data-action="go-notes">📝 Notes</button>
+      <button class="btn" data-action="go-journal">📒 Journal</button>
+      <button class="btn" data-action="toggle-menu" aria-label="Menu">⋮</button>
+      <div class="menu-dropdown" id="threeDotMenu">
+        <button class="menu-item" data-action="go-home">🏠 Home</button>
+        <button class="menu-item" data-action="go-calc">🧮 Live Calculators</button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" data-action="go-notes">📝 Study Notes</button>
+        <button class="menu-item" data-action="go-journal">📒 Trade Journal</button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" data-action="open-course" data-course="options">📊 Options Trading Course</button>
+        <button class="menu-item" data-action="open-course" data-course="swing">📈 Swing Trading Course</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appRoot"></main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "trading_mastery_academy_canvas_v1";
+
+      function safeRead() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function safeWrite(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (_) {}
+      }
+
+      const defaultState = {
+        view: "home",
+        selectedCourse: null,
+        selectedPartId: null,
+        selectedLessonId: null,
+        calcTab: "swing",
+        noteFilter: "All",
+        completedLessons: {},
+        notes: [
+          {
+            id: "n1",
+            title: "1% Risk Rule & Limit Orders",
+            tag: "General",
+            body: "Never risk more than 1% of capital on a single trade. Prefer Limit orders over Market orders in low-liquidity strikes.",
+            updatedAt: new Date().toISOString().slice(0, 10)
+          }
+        ],
+        trades: [
+          {
+            id: "t1",
+            date: new Date().toISOString().slice(0, 10),
+            course: "Swing",
+            symbol: "RELIANCE",
+            entry: 2500,
+            sl: 2460,
+            exit: 2570,
+            qty: 25,
+            charges: 65,
+            rulesFollowed: true,
+            notes: "Support pullback entry, exited near resistance zone."
+          }
+        ]
+      };
+
+      const state = Object.assign({}, defaultState, safeRead() || {});
+      if (!Array.isArray(state.notes)) state.notes = defaultState.notes;
+      if (!Array.isArray(state.trades)) state.trades = defaultState.trades;
+      if (!state.completedLessons || typeof state.completedLessons !== "object") state.completedLessons = {};
+
+      // Escape user-typed text before it goes into innerHTML
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // P&L for one trade. Old trades without "side" are treated as Buy.
+      function tradePnl(tr) {
+        const diff = tr.side === "sell" ? (tr.entry - tr.exit) : (tr.exit - tr.entry);
+        return diff * tr.qty - (tr.charges || 0);
+      }
+
+      function persist() {
+        safeWrite({
+          view: state.view,
+          selectedCourse: state.selectedCourse,
+          selectedPartId: state.selectedPartId,
+          selectedLessonId: state.selectedLessonId,
+          calcTab: state.calcTab,
+          noteFilter: state.noteFilter,
+          completedLessons: state.completedLessons,
+          notes: state.notes,
+          trades: state.trades
+        });
+      }
+
+      let activeChartConfig = null;
+
+      function renderCanvasChart(canvasId, cfg) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || !cfg || !cfg.series || !cfg.series.length) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(rect.width || 620, 280);
+        const h = 220;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 54, padR = 18, padT = 30, padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        let allVals = [];
+        cfg.series.forEach(s => s.points.forEach(p => allVals.push(p.y)));
+        const minY = Math.min.apply(null, allVals);
+        const maxY = Math.max.apply(null, allVals);
+        const spanY = maxY - minY || 1;
+        const nPts = cfg.series[0].points.length;
+
+        const xPos = (i) => padL + (nPts === 1 ? plotW / 2 : (i / (nPts - 1)) * plotW);
+        const yPos = (v) => padT + plotH - ((v - minY) / spanY) * plotH;
+
+        ctx.font = "11px system-ui, sans-serif";
+        for (let g = 0; g <= 4; g++) {
+          const val = minY + (g / 4) * spanY;
+          const yy = yPos(val);
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, yy);
+          ctx.lineTo(w - padR, yy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.textAlign = "right";
+          ctx.fillText(String(Math.round(val * 100) / 100), padL - 8, yy + 4);
+        }
+
+        ctx.textAlign = "center";
+        cfg.series[0].points.forEach((p, idx) => {
+          if (idx === 0 || idx === nPts - 1 || idx === Math.floor(nPts / 2) || nPts <= 6) {
+            ctx.fillStyle = "#94a3b8";
+            ctx.fillText(String(p.x), xPos(idx), h - 10);
+          }
+        });
+
+        cfg.series.forEach((s, sIdx) => {
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2.6;
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          s.points.forEach((p, i) => {
+            const xx = xPos(i);
+            const yy = yPos(p.y);
+            if (i === 0) ctx.moveTo(xx, yy);
+            else ctx.lineTo(xx, yy);
+          });
+          ctx.stroke();
+
+          s.points.forEach((p, i) => {
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(xPos(i), yPos(p.y), 3.3, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          const lx = padL + sIdx * 145;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(lx, 14, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f1f5f9";
+          ctx.textAlign = "left";
+          ctx.fillText(s.label, lx + 9, 18);
+        });
+      }
+
+      const COURSES = {
+        options: {
+          id: "options",
+          title: "Options Trading Mastery",
+          subtitle: "भाग १ ते १० · Levels 1–15 (मराठी + English)",
+          badge: "OPTIONS COURSE · LEVELS 1–15",
+          parts: [
+            {
+              id: "opt-p1",
+              title: "भाग १: पाया, Options आणि Pricing (Levels 1–3)",
+              desc: "सर्व २३ स्वतंत्र अध्याय: शेअर बाजार, NSE/BSE/SEBI, Order Types, Spread, Charges, Call/Put, Payoff व Black-Scholes.",
+              lessons: [
+                {
+                  id: "opt-1-1",
+                  title: "अध्याय १: शेअर बाजार म्हणजे काय ?",
+                  summary: "Share, Primary vs Secondary Market, मागणी-पुरवठा आणि व्यवहाराचे ५ टप्पे.",
+                  analogy: "भाजी मंडईत मागणी-पुरवठ्यानुसार भाव ठरतो, तसेच शेअर बाजारात खरेदीदार व विक्रेत्यांच्या सहमतीने शेअरचा भाव ठरतो.",
+                  rules: [
+                    "Primary Market (IPO): कंपनी पहिल्यांदा शेअर्स विकते; भांडवल कंपनीकडे जाते.",
+                    "Secondary Market: गुंतवणूकदार आपापसात शेअर्स घेतात-विकतात; आपण येथेच trade करतो.",
+                    "पाच टप्पे: तुम्ही → Broker → Exchange (NSE/BSE) → Clearing Corporation → Depository (NSDL/CDSL)."
+                  ],
+                  table: {
+                    headers: ["टप्पा", "घटक", "मुख्य काम"],
+                    rows: [
+                      ["1", "तुम्ही (Trader)", "Buy/Sell ऑर्डर देता"],
+                      ["2", "Broker", "ऑर्डर Exchange कडे पाठवतो"],
+                      ["3", "Exchange", "खरेदीदार व विक्रेत्याची जोडी जुळवतो"],
+                      ["4", "Clearing Corp", "व्यवहार पूर्ण होण्याची हमी"],
+                      ["5", "Depository", "Demat खात्यात सुरक्षित नोंद"]
+                    ]
+                  },
+                  formula: "Ownership % = (तुमचे शेअर्स ÷ एकूण शेअर्स) × 100",
+                  example: "कंपनीचे एकूण 1,00,000 शेअर्स आहेत आणि तुम्ही 1,000 शेअर्स घेतले तर मालकी (1,000 ÷ 1,00,000) × 100 = 1% होते.",
+                  warning: "फक्त SEBI नोंदणीकृत broker सोबतच व्यवहार करा.",
+                  qa: [{ q: "Primary व Secondary मार्केटमध्ये मुख्य फरक काय?", a: "Primary मध्ये कंपनी थेट भांडवल उभारते (IPO), तर Secondary मध्ये गुंतवणूकदार आपापसात व्यवहार करतात." }],
+                  chart: { title: "मागणी वाढल्यावर भावाची गती", yLabel: "Price (₹)", series: [{ label: "Share Price", color: "#38bdf8", points: [{ x: "T1", y: 100 }, { x: "T2", y: 103 }, { x: "T3", y: 108 }, { x: "T4", y: 106 }, { x: "T5", y: 114 }] }] }
+                },
+                {
+                  id: "opt-1-2",
+                  title: "अध्याय २: NSE, BSE, SEBI आणि Indices",
+                  summary: "NSE, BSE, SEBI, Nifty 50, Sensex, Bank Nifty, FinNifty आणि Cash Settlement.",
+                  analogy: "Index म्हणजे गुणपत्रिकेतील एकूण गुण — मोठ्या कंपन्यांच्या समूहाचा एक आकडा जो बाजाराचा कल दाखवतो.",
+                  rules: [
+                    "NSE हा भारतातील सर्वात मोठा derivatives बाजार असून त्याचा प्रमुख निर्देशांक Nifty 50 आहे.",
+                    "BSE आशियातील सर्वात जुना एक्सचेंज असून त्याचा निर्देशांक Sensex (30 मोठ्या कंपन्या) आहे.",
+                    "Index थेट खरेदी करता येत नाही; Futures, Options किंवा Index Fund/ETF मधून trade करता येतो."
+                  ],
+                  table: {
+                    headers: ["Index", "व्याप्ती", "वैशिष्ट्य"],
+                    rows: [
+                      ["Nifty 50", "NSE वरील 50 मोठ्या कंपन्या", "भारतीय बाजाराचे थर्मामीटर"],
+                      ["Sensex", "BSE वरील 30 मोठ्या कंपन्या", "जुन्या व प्रमुख कंपन्यांचा निर्देशांक"],
+                      ["Bank Nifty", "प्रमुख बँका", "Nifty पेक्षा वेगाने हलतो"],
+                      ["FinNifty", "बँका, NBFC, विमा", "वित्तीय क्षेत्राचा मागोवा"]
+                    ]
+                  },
+                  formula: "Index Options Settlement = Cash-Settled (रोख फरकात पूर्तता)",
+                  example: "Nifty 25,000 वरून 25,100 झाला तर index options मध्ये प्रत्यक्ष शेअर्स न देता फक्त फरकाची रक्कम रोख हिशोबात जमा/वजा होते.",
+                  warning: "Weekly expiry दिवस, lot size आणि नियम NSE/BSE वेळोवेळी बदलतात; ताजे नियम तपासा.",
+                  qa: [{ q: "Nifty 50 थेट Demat मध्ये खरेदी करता येतो का?", a: "नाही; Nifty 50 हा एक index आकडा आहे. त्यावर आधारित Futures, Options किंवा Index ETF/Fund वापरतात." }],
+                  chart: { title: "Nifty vs Bank Nifty हालचाल", yLabel: "Move (%)", series: [{ label: "Nifty 50", color: "#34d399", points: [{ x: "9:15", y: 0 }, { x: "11:00", y: 0.4 }, { x: "13:00", y: 0.2 }, { x: "15:30", y: 0.8 }] }, { label: "Bank Nifty", color: "#f472b6", points: [{ x: "9:15", y: 0 }, { x: "11:00", y: 0.7 }, { x: "13:00", y: 0.1 }, { x: "15:30", y: 1.3 }] }] }
+                },
+                {
+                  id: "opt-1-3",
+                  title: "अध्याय ३: Equity, Futures आणि Options",
+                  summary: "Equity, Futures आणि Options ची तुलना, Margin, Expiry आणि मर्यादित/अमर्याद जोखीम.",
+                  analogy: "Equity म्हणजे घर खरेदी, Futures म्हणजे ठरलेल्या भावाने व तारखेला घेण्याचे बंधन, आणि Options म्हणजे हप्ता देऊन 'अधिकार' घेणे.",
+                  rules: [
+                    "Option Buyer ला फक्त अधिकार (Right) असतो, बंधन (Obligation) नाही; जास्तीत जास्त तोटा भरलेल्या Premium इतकाच.",
+                    "Futures मध्ये दोन्ही बाजूंना बंधन असते आणि लाभ-तोटा मोठ्या प्रमाणात होऊ शकतो.",
+                    "Time decay (Theta) फक्त Options मध्ये लागू होतो, Equity किंवा Futures मध्ये नाही."
+                  ],
+                  table: {
+                    headers: ["निकष", "Equity", "Futures", "Options"],
+                    rows: [
+                      ["अधिकार / बंधन", "मालकी", "दोन्ही बाजूंनी बंधन", "Buyer ला अधिकार, Seller ला बंधन"],
+                      ["खरेदीदार भांडवल", "पूर्ण किंमत", "Margin (सुमारे 10-15%)", "फक्त Premium (Buyer)"],
+                      ["Expiry", "नाही", "आहे", "आहे"],
+                      ["Time Decay", "नाही", "नाही", "आहे (Buyer विरुद्ध)"]
+                    ]
+                  },
+                  formula: "Buyer Max Loss = Premium × Lot Size",
+                  example: "25,000 CE premium ₹190 आणि Lot 75 असेल तर Buyer चा कमाल तोटा 190 × 75 = ₹14,250 इतकाच राहतो.",
+                  warning: "Option Seller आणि Futures मध्ये जोखीम मोठी असते; नियम न समजता मोठा आकार घेऊ नका.",
+                  qa: [{ q: "Time decay कोणाच्या विरुद्ध काम करतो?", a: "Option Buyer च्या विरुद्ध; कारण expiry जवळ आल्यावर option मधील time value कमी होते." }],
+                  chart: { title: "Expiry Payoff तुलना (प्रति Unit)", yLabel: "P/L (₹)", series: [{ label: "Long Call @190", color: "#34d399", points: [{ x: "24800", y: -190 }, { x: "25000", y: -190 }, { x: "25190", y: 0 }, { x: "25300", y: 110 }] }, { label: "Long Future @25000", color: "#38bdf8", points: [{ x: "24800", y: -200 }, { x: "25000", y: 0 }, { x: "25190", y: 190 }, { x: "25300", y: 300 }] }] }
+                },
+                {
+                  id: "opt-1-4",
+                  title: "अध्याय ४: Trading विरुद्ध Investing",
+                  summary: "कालावधी, आधार, तणाव, दिशा + वेळ + वेग आणि SEBI चा ९०% F&O अभ्यास.",
+                  analogy: "Investing म्हणजे झाड लावून वाढू देणे; Trading म्हणजे लाटेचा वेग व वेळ अचूक ओळखून संधी साधणे.",
+                  rules: [
+                    "Options मध्ये expiry असल्याने फक्त दिशा बरोबर असून चालत नाही; वेग आणि वेळही बरोबर यावे लागतात.",
+                    "SEBI अभ्यासानुसार F&O मध्ये व्यवहार करणाऱ्या सुमारे 10 पैकी 9 वैयक्तिक traders नी पैसे गमावले.",
+                    "अति-ट्रेडिंग, जास्त leverage आणि stop-loss नसणे ही तोट्याची मुख्य कारणे आहेत."
+                  ],
+                  table: {
+                    headers: ["मुद्दा", "Investing", "Trading"],
+                    rows: [
+                      ["कालावधी", "वर्षानुवर्षे", "मिनिटे ते काही आठवडे"],
+                      ["आधार", "व्यवसाय, नफा, वाढ", "Chart, पातळ्या, Greeks, जोखीम"],
+                      ["ताण", "कमी", "जास्त"]
+                    ]
+                  },
+                  formula: "3 Pillars of Option Buying = Direction + Speed + Timing",
+                  example: "Nifty 50 points वाढला पण तो खूप उशिरा किंवा हळू वाढला तर Theta मुळे option premium अपेक्षेइतका वाढत नाही.",
+                  warning: "Stop-loss शिवाय कोणताही trade घेऊ नका; सुरुवातीला paper trading वर भर द्या.",
+                  qa: [{ q: "फक्त दिशा बरोबर असूनही options मध्ये तोटा का होऊ शकतो?", a: "वेग अपुरा असल्यास किंवा expiry जवळ येऊन Theta ने premium खाल्ल्यास तोटा होऊ शकतो." }],
+                  chart: { title: "Trading vs Investing कालावधी", yLabel: "Horizon", series: [{ label: "Trading", color: "#f59e0b", points: [{ x: "1d", y: 20 }, { x: "5d", y: 45 }, { x: "20d", y: 60 }, { x: "60d", y: 30 }] }, { label: "Investing", color: "#34d399", points: [{ x: "1d", y: 10 }, { x: "5d", y: 25 }, { x: "20d", y: 55 }, { x: "60d", y: 95 }] }] }
+                },
+                {
+                  id: "opt-1-5",
+                  title: "अध्याय ५: Order Types (ऑर्डरचे प्रकार)",
+                  summary: "Market Order, Limit Order, Stop-Loss (SL-Limit व SL-M) आणि trigger/limit नियम.",
+                  analogy: "Stop-Loss म्हणजे गाडीतील ब्रेक — अपघात होण्याआधी वेग कमी करून नुकसान मर्यादित ठेवतो.",
+                  rules: [
+                    "Options मध्ये कमी liquidity असलेल्या strikes वर Market Order वापरल्यास वाईट भाव मिळू शकतो; Limit Order वापरा.",
+                    "SL-Limit मध्ये Trigger आणि Limit हे दोन भाव द्यावे लागतात; भाव झपाट्याने पडल्यास पूर्ण न होण्याचा धोका असतो.",
+                    "Trade करण्याआधीच exit आणि stop-loss पातळी ठरवा."
+                  ],
+                  table: {
+                    headers: ["Order प्रकार", "कार्य", "महत्त्वाची नोंद"],
+                    rows: [
+                      ["Market Order", "उपलब्ध भावाने लगेच पूर्ण", "Slippage व वाईट भावाचा धोका"],
+                      ["Limit Order", "ठरवलेल्या किंवा चांगल्या भावाने", "Options मध्ये जास्त सुरक्षित"],
+                      ["Stop-Loss (SL)", "Trigger आल्यावर exit सक्रिय", "तोटा मर्यादित ठेवण्यासाठी अनिवार्य"]
+                    ]
+                  },
+                  formula: "SL Loss/Unit ≈ Entry Price − Exit Price",
+                  example: "Option ₹100 ला खरेदी करून SL Trigger ₹80 व Limit ₹78 ठेवला तर ₹80 ला trigger होऊन ₹78 किंवा त्याहून चांगल्या भावाने विक्रीचा प्रयत्न होतो.",
+                  warning: "काही brokers options मध्ये SL-M order परवानगी देत नाहीत; आपल्या broker चे नियम तपासा.",
+                  qa: [{ q: "Options मध्ये Limit Order का महत्त्वाचा आहे?", a: "Bid/Ask spread रुंद असल्यास Market order मुळे महाग खरेदी किंवा स्वस्त विक्री होऊ शकते." }],
+                  chart: { title: "SL-Limit ट्रिगर उदाहरण", yLabel: "Price (₹)", series: [{ label: "Option Price", color: "#f87171", points: [{ x: "10:00", y: 100 }, { x: "10:10", y: 92 }, { x: "10:20", y: 80 }, { x: "10:30", y: 78 }] }] }
+                },
+                {
+                  id: "opt-1-6",
+                  title: "अध्याय ६: Bid/Ask Spread, Volume आणि Liquidity",
+                  summary: "Best Bid, Best Ask, Spread खर्च, Volume, Liquidity आणि ATM/OTM निवड.",
+                  analogy: "स्वस्त दिसणारा ₹10 चा option पण Bid ₹8 / Ask ₹12 असेल तर 33% spread मुळे लगेच विकल्यास मोठा फटका बसतो.",
+                  rules: [
+                    "Spread = Ask − Bid; हा तुमचा लपलेला व्यवहार खर्च आहे.",
+                    "चांगली Liquidity = अरुंद (narrow) spread + जास्त Volume.",
+                    "ATM आणि जवळच्या strikes मध्ये liquidity जास्त असते; far OTM मध्ये spread मोठा असतो."
+                  ],
+                  table: {
+                    headers: ["संज्ञा", "अर्थ"],
+                    rows: [
+                      ["Bid", "खरेदीदार देऊ इच्छिणारा सर्वाधिक भाव"],
+                      ["Ask (Offer)", "विक्रेता घेऊ इच्छिणारा सर्वात कमी भाव"],
+                      ["Spread", "Ask − Bid (लपलेला खर्च)"],
+                      ["Volume", "आज झालेल्या contracts ची संख्या"]
+                    ]
+                  },
+                  formula: "Spread = Best Ask − Best Bid",
+                  example: "Best Bid ₹98 आणि Best Ask ₹99 असेल तर Spread ₹1 आहे; Market ने ₹99 ला घेऊन लगेच ₹98 ला विकल्यास ₹1/unit त्वरित फरक पडतो.",
+                  warning: "फक्त कमी premium पाहून illiquid far OTM strikes मध्ये प्रवेश करू नका.",
+                  qa: [{ q: "चांगली liquidity कशी ओळखायची?", a: "अरुंद Bid-Ask spread आणि चांगला Volume असेल तिथे liquidity चांगली असते." }],
+                  chart: { title: "Option A vs Option B Spread (%)", yLabel: "Spread %", series: [{ label: "Spread %", color: "#fbbf24", points: [{ x: "Opt A (98/99)", y: 1.0 }, { x: "Far OTM", y: 15.0 }, { x: "Opt B (8/12)", y: 33.3 }] }] }
+                },
+                {
+                  id: "opt-1-7",
+                  title: "अध्याय ७: Trading Sessions आणि Expiry",
+                  summary: "Pre-open (9:00–9:15), Normal Market (9:15–3:30), Weekly/Monthly Expiry आणि Expiry जोखीम.",
+                  analogy: "Expiry म्हणजे कराराची शेवटची मुदत — त्या दिवशी contract संपतो आणि premium चे बदल अत्यंत वेगवान होतात.",
+                  rules: [
+                    "Pre-open session साधारण 9:00 ते 9:15 आणि नियमित बाजार सोमवार ते शुक्रवार 9:15 ते 3:30 असतो.",
+                    "Weekly expiry आठवड्यातून एकदा आणि Monthly expiry महिन्यातून एकदा असते.",
+                    "Expiry च्या दिवशी premium अतिशय वेगाने कमी किंवा वाढू शकतो; नवशिक्यांनी लहान आकार ठेवावा."
+                  ],
+                  table: {
+                    headers: ["सत्र / प्रकार", "तपशील"],
+                    rows: [
+                      ["9:00 – 9:15", "Pre-open session (उघडण्याचा भाव ठरतो)"],
+                      ["9:15 – 3:30", "सामान्य बाजार सत्र (सोम–शुक्र)"],
+                      ["Expiry", "Contract संपण्याची अंतिम तारीख"]
+                    ]
+                  },
+                  formula: "Normal Session = 09:15 AM to 03:30 PM IST",
+                  example: "Expiry च्या दिवशी लहान spot हालचालीतही ATM option premium वेगाने बदलतो, म्हणून आकार लहान व stop-loss स्पष्ट ठेवा.",
+                  warning: "Expiry दिवस आणि lot size/expiry चे नियम बदलू शकतात; NSE वर ताजी माहिती तपासा.",
+                  qa: [{ q: "Expiry दिवशी नवशिक्यांनी काय काळजी घ्यावी?", a: "लहान position size ठेवावा आणि वेगवान premium बदलांसाठी stop-loss पाळावा." }],
+                  chart: { title: "Expiry जवळ Premium हालचालीचा वेग", yLabel: "Speed", series: [{ label: "Move Speed", color: "#c084fc", points: [{ x: "7d Left", y: 25 }, { x: "3d Left", y: 45 }, { x: "1d Left", y: 75 }, { x: "Expiry", y: 100 }] }] }
+                },
+                {
+                  id: "opt-1-8",
+                  title: "अध्याय ८: Brokerage, STT, GST आणि इतर खर्च",
+                  summary: "Brokerage, STT, Exchange charges, SEBI fee, Stamp duty, GST, Net Profit आणि Expiry settlement धोके.",
+                  analogy: "लहान नफ्यात व्यवहार खर्च लपलेला शत्रू ठरतो — ₹300 नफ्यावर ₹67 खर्च म्हणजे सुमारे 22% नफा खर्चात जातो.",
+                  rules: [
+                    "Net Profit = Gross Profit − सर्व व्यवहार खर्च (Brokerage, STT, Exchange, SEBI, Stamp Duty, GST).",
+                    "Options मध्ये विक्री करताना premium वर STT लागू होतो; GST brokerage व exchange charges वर लागतो.",
+                    "Stock options expiry पर्यंत ITM राहिल्यास physical settlement व पूर्ण contract value वर STT चा धोका असतो."
+                  ],
+                  table: {
+                    headers: ["घटक (1 lot = 75, ₹120→₹150)", "रक्कम (₹)"],
+                    rows: [
+                      ["Gross Profit (30 pts × 75)", "2,250"],
+                      ["एकूण खर्च (अंदाजे)", "~67"],
+                      ["Net Profit", "~2,183"]
+                    ]
+                  },
+                  formula: "Net Profit = Gross Profit − Total Charges",
+                  example: "1 lot (75) ₹120 ला घेऊन ₹150 ला विकल्यास gross ₹2,250 नफा होतो; सुमारे ₹67 खर्च वजा केल्यास net ₹2,183 मिळतो.",
+                  warning: "Stock options expiry च्या आधी बंद करणे साधारणपणे सुरक्षित; कर व नियमांसाठी CA/broker तपासा.",
+                  qa: [{ q: "लहान नफ्यात खर्चाचा परिणाम का मोठा दिसतो?", a: "फिक्स्ड/टक्केवारी शुल्क स्थिर असल्याने लहान gross नफ्याच्या तुलनेत टक्केवारी मोठी होते." }],
+                  chart: { title: "Gross vs Net Profit (उदाहरण)", yLabel: "₹", series: [{ label: "Gross", color: "#38bdf8", points: [{ x: "Trade 1", y: 2250 }, { x: "Trade 2", y: 300 }] }, { label: "Net", color: "#34d399", points: [{ x: "Trade 1", y: 2183 }, { x: "Trade 2", y: 233 }] }] }
+                },
+                {
+                  id: "opt-1-9",
+                  title: "अध्याय ९: Option म्हणजे काय ?",
+                  summary: "Right vs Obligation, Premium, घराचे उदाहरण आणि Option चे मुख्य गुण.",
+                  analogy: "₹50 लाखांचा फ्लॅट 3 महिन्यांत ₹50 लाखाला घेण्याचा अधिकार ₹1 लाखात मिळवणे — भाव ₹60 लाख झाल्यास ₹9 लाख फायदा, ₹45 लाख झाल्यास फक्त ₹1 लाख तोटा.",
+                  rules: [
+                    "Option Buyer ला करार वापरण्याचा अधिकार असतो पण बंधन नसते.",
+                    "खरेदीदाराचा कमाल तोटा भरलेल्या Premium इतकाच मर्यादित असतो.",
+                    "Option करार तात्पुरता असतो आणि expiry ला संपतो."
+                  ],
+                  table: {
+                    headers: ["वैशिष्ट्य", "अर्थ"],
+                    rows: [
+                      ["Right (अधिकार)", "ठरलेल्या भावाने खरेदी/विक्री करण्याचा पर्याय"],
+                      ["Premium", "हा अधिकार मिळवण्यासाठी दिलेली किंमत"],
+                      ["Expiry", "कराराची अंतिम मुदत"]
+                    ]
+                  },
+                  formula: "Option Price = Intrinsic Value + Time Value",
+                  example: "₹1 लाख premium देऊन ₹50 लाखांचा करार केला आणि किंमत ₹60 लाख झाली तर (60 − 50) − 1 = ₹9 लाख निव्वळ फायदा.",
+                  warning: "Premium वेळेसोबत आणि volatility कमी झाल्यास घटतो; फक्त दिशा पाहून चालत नाही.",
+                  qa: [{ q: "Option buyer ला करार वापरण्याचे बंधन असते का?", a: "नाही; buyer कडे अधिकार (right) असतो, बंधन (obligation) नाही." }],
+                  chart: { title: "फ्लॅट / Option Buyer Payoff", yLabel: "Net Value", series: [{ label: "Payoff", color: "#34d399", points: [{ x: "Down", y: -1 }, { x: "Flat", y: -1 }, { x: "Up Mid", y: 4 }, { x: "Up High", y: 9 }] }] }
+                },
+                {
+                  id: "opt-1-10",
+                  title: "अध्याय १०: Call (CE) आणि Put (PE)",
+                  summary: "Call Option (खरेदीचा अधिकार), Put Option (विक्रीचा अधिकार), Buyer व Seller दृष्टिकोन.",
+                  analogy: "Call = 'वर बोलवा' (भाव वर जाण्याची अपेक्षा), Put = 'खाली ठेवा' (भाव खाली जाण्याची अपेक्षा).",
+                  rules: [
+                    "Call Option (CE) खरेदीदार भाव वाढेल अशी अपेक्षा ठेवतो; Put Option (PE) खरेदीदार भाव घसरेल अशी अपेक्षा ठेवतो.",
+                    "NSE वर Call ला CE आणि Put ला PE असे लिहिले जाते.",
+                    "Expiry ला spot strike च्या पलीकडे गेल्यास intrinsic value तयार होते."
+                  ],
+                  table: {
+                    headers: ["मुद्दा", "Call (CE)", "Put (PE)"],
+                    rows: [
+                      ["अधिकार", "खरेदी करण्याचा", "विक्री करण्याचा"],
+                      ["Buyer अपेक्षा", "भाव वाढेल", "भाव कमी होईल"],
+                      ["Seller अपेक्षा", "भाव खाली राहील/घटेल", "भाव वर राहील/वाढेल"]
+                    ]
+                  },
+                  formula: "Call Intrinsic = max(Spot − Strike, 0) | Put Intrinsic = max(Strike − Spot, 0)",
+                  example: "Nifty 25,000 असताना 25,000 CE ₹190 ला घेतला; expiry ला Nifty 25,300 झाल्यास intrinsic 300 आणि फायदा 300 − 190 = 110 points.",
+                  warning: "Expiry ला spot strike च्या विरुद्ध बाजूला राहिल्यास option शून्य होऊ शकतो.",
+                  qa: [{ q: "CE आणि PE चा पूर्ण अर्थ काय?", a: "CE म्हणजे Call European आणि PE म्हणजे Put European." }],
+                  chart: { title: "CE vs PE Expiry Intrinsic", yLabel: "Intrinsic Pts", series: [{ label: "25000 CE", color: "#34d399", points: [{ x: "24800", y: 0 }, { x: "25000", y: 0 }, { x: "25200", y: 200 }, { x: "25300", y: 300 }] }, { label: "25000 PE", color: "#f87171", points: [{ x: "24800", y: 200 }, { x: "25000", y: 0 }, { x: "25200", y: 0 }, { x: "25300", y: 0 }] }] }
+                },
+                {
+                  id: "opt-1-11",
+                  title: "अध्याय ११: Buyer आणि Seller (Writer)",
+                  summary: "Buyer vs Seller तुलना, Premium प्रवाह, Margin, Theta चिन्हे आणि विम्याचा गैरसमज.",
+                  analogy: "Seller विमा कंपनीसारखा हप्ता घेतो — अनेकदा लहान नफे होतात, पण मोठा धक्का आला तर नुकसान मोठे होऊ शकते.",
+                  rules: [
+                    "Buyer premium देतो, तोटा मर्यादित असतो आणि Theta त्याच्या विरुद्ध (-) असतो.",
+                    "Seller premium घेतो, margin लागतो, Theta त्याच्या बाजूने (+) असतो, पण जोखीम मोठी/अमर्याद असू शकते.",
+                    "'Option विकणे नेहमी सोपे' हा गैरसमज आहे; risk management अनिवार्य आहे."
+                  ],
+                  table: {
+                    headers: ["निकष", "Buyer", "Seller / Writer"],
+                    rows: [
+                      ["Premium", "देतो", "घेतो"],
+                      ["Max Loss", "Premium इतकाच", "खूप मोठा / अमर्याद"],
+                      ["Theta परिणाम", "तोट्यात (-)", "फायद्यात (+)"]
+                    ]
+                  },
+                  formula: "Seller Sign = −(Buyer Sign) for Greeks",
+                  example: "Short Call मध्ये premium मिळतो पण बाजार वेगाने वर गेल्यास नुकसान वाढत जाते; म्हणून hedge किंवा stop-loss आवश्यक.",
+                  warning: "Naked option selling मध्ये मोठे नुकसान होऊ शकते; defined risk spreads शिका.",
+                  qa: [{ q: "Option seller ला Theta चा फायदा का होतो?", a: "वेळ गेल्यावर option premium कमी होत असल्याने विक्रेत्याला कमी किमतीत position बंद करण्याची संधी मिळते." }],
+                  chart: { title: "Buyer vs Seller Payoff Profile", yLabel: "P/L", series: [{ label: "Long CE", color: "#34d399", points: [{ x: "24800", y: -190 }, { x: "25000", y: -190 }, { x: "25200", y: 10 }, { x: "25400", y: 210 }] }, { label: "Short CE", color: "#f87171", points: [{ x: "24800", y: 190 }, { x: "25000", y: 190 }, { x: "25200", y: -10 }, { x: "25400", y: -210 }] }] }
+                },
+                {
+                  id: "opt-1-12",
+                  title: "अध्याय १२: Strike, Spot, Premium, Expiry आणि Lot",
+                  summary: "पाच मूलभूत संज्ञा आणि प्रति unit वरून प्रति lot रक्कम काढण्याचे गणित.",
+                  analogy: "Premium हा एका unit चा भाव असतो, तर Lot Size म्हणजे एका डब्यातील संख्या — एकूण रकमेसाठी गुणाकार करावा लागतो.",
+                  rules: [
+                    "Spot Price म्हणजे underlying चा सध्याचा भाव; Strike Price म्हणजे करारातील ठरवलेला भाव.",
+                    "Premium प्रति unit दिलेला असतो; एकूण रकमेसाठी Lot Size ने गुणावे लागते.",
+                    "Lot size वेळोवेळी बदलू शकतो, म्हणून trade करण्यापूर्वी तपासा."
+                  ],
+                  table: {
+                    headers: ["संज्ञा", "अर्थ", "उदाहरण"],
+                    rows: [
+                      ["Spot Price", "सध्याचा बाजारभाव", "Nifty 25,000"],
+                      ["Strike Price", "कराराचा ठरलेला भाव", "25,000 / 25,100"],
+                      ["Premium", "प्रति unit किंमत", "₹120"],
+                      ["Lot Size", "एका contract मधील units", "75 (उदाहरणासाठी)"]
+                    ]
+                  },
+                  formula: "Total Amount (₹) = Price per Unit × Lot Size",
+                  example: "Call premium ₹120 व Lot 75 असेल तर खर्च 120 × 75 = ₹9,000; premium ₹180 झाल्यास फायदा (180 − 120) × 75 = ₹4,500.",
+                  warning: "प्रति unit आणि प्रति lot मध्ये गोंधळ केल्यास जोखमीचा अंदाज चुकतो.",
+                  qa: [{ q: "खरा रुपयातील नफा-तोटा कसा काढतात?", a: "प्रति unit P/L ला Lot Size ने गुणून एकूण रुपयातील P/L काढतात." }],
+                  chart: { title: "Lot P/L (Lot = 75, Entry ₹120)", yLabel: "P/L (₹)", series: [{ label: "1 Lot P/L", color: "#38bdf8", points: [{ x: "₹80", y: -3000 }, { x: "₹120", y: 0 }, { x: "₹150", y: 2250 }, { x: "₹180", y: 4500 }] }] }
+                },
+                {
+                  id: "opt-1-13",
+                  title: "अध्याय १३: ITM, ATM, OTM",
+                  summary: "In The Money, At The Money, Out Of The Money आणि Spot 25,000 वरील उदाहरणे.",
+                  analogy: "ITM म्हणजे आधीच खिशात असलेली किंमत, ATM म्हणजे बरोबर Spot जवळचा strike, आणि OTM म्हणजे फक्त आशेवर अवलंबून असलेला strike.",
+                  rules: [
+                    "Call साठी Spot च्या खालील strikes ITM आणि वरील strikes OTM असतात.",
+                    "Put साठी Spot च्या वरील strikes ITM आणि खालील strikes OTM असतात.",
+                    "Spot च्या सर्वात जवळचा strike म्हणजे ATM."
+                  ],
+                  table: {
+                    headers: ["स्थिती", "Call (Spot 25,000)", "Put (Spot 25,000)"],
+                    rows: [
+                      ["ITM", "Strike < Spot (उदा. 24,800)", "Strike > Spot (उदा. 25,200)"],
+                      ["ATM", "Strike ≈ Spot (25,000)", "Strike ≈ Spot (25,000)"],
+                      ["OTM", "Strike > Spot (उदा. 25,200)", "Strike < Spot (उदा. 24,800)"]
+                    ]
+                  },
+                  formula: "ITM / ATM / OTM depends on (Spot vs Strike) and Option Type",
+                  example: "Spot 25,000 असताना 24,800 Call ITM (मॉडेल ₹309), 25,000 Call ATM (₹193) आणि 25,200 Call OTM (₹110) दिसतो.",
+                  warning: "OTM options स्वस्त वाटतात, पण ITM होण्याची शक्यता कमी आणि time decay टक्केवारीत मोठा असतो.",
+                  qa: [{ q: "Spot 24,900 असताना 25,000 CE कोणती स्थिती दाखवतो?", a: "25,000 CE साठी strike (25,000) spot (24,900) पेक्षा वर असल्याने तो OTM आहे." }],
+                  chart: { title: "7-Day Call Premium by Strike (Spot 25,000)", yLabel: "Premium (₹)", series: [{ label: "Call Price", color: "#34d399", points: [{ x: "24800 ITM", y: 309 }, { x: "25000 ATM", y: 193 }, { x: "25200 OTM", y: 110 }, { x: "25500 Far", y: 39 }] }] }
+                },
+                {
+                  id: "opt-1-14",
+                  title: "अध्याय १४: Intrinsic Value आणि Time Value",
+                  summary: "Premium = Intrinsic Value + Time Value, गणना सूत्रे आणि Theta वितळणे.",
+                  analogy: "Intrinsic Value म्हणजे आत्ताची प्रत्यक्ष किंमत आणि Time Value म्हणजे expiry पर्यंत संधी व अनिश्चिततेचा अतिरिक्त हप्ता.",
+                  rules: [
+                    "Premium = Intrinsic Value + Time Value.",
+                    "Time Value ATM वर सर्वाधिक असते आणि expiry जवळ आल्यावर ती शून्य होते.",
+                    "या घटण्याला Theta म्हणतात; तो buyer साठी मोठा आव्हान ठरतो."
+                  ],
+                  table: {
+                    headers: ["घटक", "सूत्र / वैशिष्ट्य"],
+                    rows: [
+                      ["Call Intrinsic", "max(Spot − Strike, 0)"],
+                      ["Put Intrinsic", "max(Strike − Spot, 0)"],
+                      ["Time Value", "Premium − Intrinsic Value"]
+                    ]
+                  },
+                  formula: "Time Value = Premium − Intrinsic Value",
+                  example: "Spot 25,000, 24,800 Call premium ₹309 → Intrinsic = 200, Time Value = 109. 25,200 Call premium ₹110 → Intrinsic = 0, Time Value = 110.",
+                  warning: "Expiry ला पोहोचल्यावर time value शून्य होते; फक्त intrinsic value उरते.",
+                  qa: [{ q: "Spot 25,100 आणि 25,000 CE premium ₹248 असल्यास Time Value किती?", a: "Intrinsic = 100, त्यामुळे Time Value = 248 − 100 = ₹148." }],
+                  chart: { title: "25,000 Call: Intrinsic vs Option Price", yLabel: "Price (₹)", series: [{ label: "Option Price (7d)", color: "#38bdf8", points: [{ x: "24600", y: 57 }, { x: "24800", y: 109 }, { x: "25000", y: 193 }, { x: "25200", y: 310 }, { x: "25400", y: 457 }] }, { label: "Intrinsic (Expiry)", color: "#f87171", points: [{ x: "24600", y: 0 }, { x: "24800", y: 0 }, { x: "25000", y: 0 }, { x: "25200", y: 200 }, { x: "25400", y: 400 }] }] }
+                },
+                {
+                  id: "opt-1-15",
+                  title: "अध्याय १५: Exercise, Assignment आणि European vs American",
+                  summary: "Exercise, Assignment, European vs American options आणि Cash vs Physical settlement.",
+                  analogy: "European option फक्त expiry दिवशीच exercise होतो, तर American option expiry पर्यंत कधीही exercise होऊ शकतो.",
+                  rules: [
+                    "Exercise म्हणजे buyer अधिकार वापरतो; Assignment म्हणजे seller वर जबाबदारी येते.",
+                    "भारतात Index options European असतात आणि Cash-settled असतात.",
+                    "Stock options मध्ये expiry ला ITM राहिल्यास physical settlement व मोठे भांडवल लागते."
+                  ],
+                  table: {
+                    headers: ["प्रकार", "कधी Exercise?", "उदाहरण"],
+                    rows: [
+                      ["European", "फक्त expiry च्या दिवशी", "Nifty / Bank Nifty index options"],
+                      ["American", "कधीही (expiry पर्यंत)", "काही आंतरराष्ट्रीय/विशिष्ट पर्याय"]
+                    ]
+                  },
+                  formula: "Cash Settlement = Difference in Cash (No physical shares)",
+                  example: "Nifty index option cash-settled असल्याने expiry ला फक्त फरकाची रक्कम रोख हिशोबात समायोजित होते.",
+                  warning: "Stock options expiry पर्यंत ITM ठेवल्यास physical delivery/margin चे धोके येऊ शकतात; आधीच बाहेर पडा.",
+                  qa: [{ q: "भारतातील index options कोणते असतात?", a: "भारतातील index options हे European प्रकारचे आणि cash-settled असतात." }],
+                  chart: { title: "Settlement Risk Profile", yLabel: "Capital Need", series: [{ label: "Cash Settled (Index)", color: "#34d399", points: [{ x: "OTM", y: 0 }, { x: "ATM", y: 10 }, { x: "ITM", y: 25 }] }, { label: "Physical (Stock ITM)", color: "#f87171", points: [{ x: "OTM", y: 0 }, { x: "ATM", y: 30 }, { x: "ITM", y: 95 }] }] }
+                },
+                {
+                  id: "opt-1-16",
+                  title: "अध्याय १६: Payoff Diagrams",
+                  summary: "Long Call, Short Call, Long Put व Short Put यांचे expiry payoff आलेख, Max Profit/Loss आणि Breakeven.",
+                  analogy: "Payoff diagram हा expiry ला कोणत्या spot पातळीवर किती नफा किंवा तोटा होईल याचा नकाशा आहे.",
+                  rules: [
+                    "Long option च्या payoff मध्ये एक बाजू मर्यादित तोट्याची (सपाट) आणि दुसरी बदलणारी असते.",
+                    "Short position चा payoff आलेख long position चा उलटा (mirror) असतो.",
+                    "Breakeven म्हणजे ज्या पातळीवर expiry ला नफा-तोटा शून्य होतो."
+                  ],
+                  table: {
+                    headers: ["Position (@190, Strike 25,000)", "Max Profit", "Max Loss", "Breakeven"],
+                    rows: [
+                      ["Long Call", "अमर्याद", "₹190", "25,190"],
+                      ["Short Call", "₹190", "अमर्याद", "25,190"],
+                      ["Long Put", "मोठा (खालील दिशेने)", "₹190", "24,810"],
+                      ["Short Put", "₹190", "मोठा", "24,810"]
+                    ]
+                  },
+                  formula: "Long Call P/L = max(Spot − Strike, 0) − Premium",
+                  example: "25,000 CE @190 खरेदी केल्यास Breakeven 25,000 + 190 = 25,190; Nifty 25,190 च्या वर गेल्यावर नफा सुरू होतो.",
+                  warning: "Payoff diagram expiry साठी असतो; expiry आधी premium मध्ये time value शिल्लक असते.",
+                  qa: [{ q: "25,000 PE @190 खरेदी केल्यास Breakeven किती?", a: "25,000 − 190 = 24,810." }],
+                  chart: { title: "Long Call vs Long Put Payoff (@190, 25000)", yLabel: "P/L (₹)", series: [{ label: "Long Call", color: "#34d399", points: [{ x: "24600", y: -190 }, { x: "25000", y: -190 }, { x: "25190", y: 0 }, { x: "25400", y: 210 }] }, { label: "Long Put", color: "#38bdf8", points: [{ x: "24600", y: 210 }, { x: "24810", y: 0 }, { x: "25000", y: -190 }, { x: "25400", y: -190 }] }] }
+                },
+                {
+                  id: "opt-1-17",
+                  title: "अध्याय १७: P/L मोजण्याचा सराव (Level 2)",
+                  summary: "Long/Short Call व Put, Straddle breakeven आणि अमर्याद तोट्याची सोडवलेली उदाहरणे.",
+                  analogy: "कोणत्याही strategy मध्ये जाण्यापूर्वी कागद-पेन्सिलवर expiry P/L व breakeven मोजणे हा सराव अत्यावश्यक आहे.",
+                  rules: [
+                    "प्रथम प्रति unit intrinsic value व P/L काढा, नंतर lot size (उदा. 75) ने गुणा.",
+                    "Short Call मध्ये वरच्या दिशेने अमर्याद तोटा शक्य असतो.",
+                    "Long Straddle मध्ये एकूण premium = Call premium + Put premium; breakevens = Strike ± Total Premium."
+                  ],
+                  table: {
+                    headers: ["सराव प्रश्न (Lot = 75)", "उत्तर"],
+                    rows: [
+                      ["25,100 PE @140 Buy, Expiry 24,800", "(300 − 140) × 75 = ₹12,000 नफा"],
+                      ["25,200 CE @100 Sell, Expiry 25,400", "(100 − 200) × 75 = −₹7,500 (−₹100/unit)"],
+                      ["25,000 CE @190 + PE @190 Buy", "Total 380 → BE: 24,620 आणि 25,380"]
+                    ]
+                  },
+                  formula: "Rupee P/L = Per-Unit P/L × Lot Size",
+                  example: "24,800 PE @95 विकल्यावर expiry 24,600 झाल्यास intrinsic 200 होते आणि प्रति unit P/L = 95 − 200 = −105 होते.",
+                  warning: "अंदाजाऐवजी नेहमी सूत्र वापरून max loss आणि breakeven तपासा.",
+                  qa: [{ q: "Short Call आणि Short Put मध्ये कोणात अमर्याद तोटा संभवतो?", a: "Short Call मध्ये (भाव कितीही वर जाऊ शकतो); Short Put मध्ये spot शून्यापेक्षा खाली जात नाही." }],
+                  chart: { title: "Long Straddle Payoff (25000 CE+PE @380)", yLabel: "P/L (₹)", series: [{ label: "Straddle P/L", color: "#f472b6", points: [{ x: "24500", y: 120 }, { x: "24620", y: 0 }, { x: "25000", y: -380 }, { x: "25380", y: 0 }, { x: "25500", y: 120 }] }] }
+                },
+                {
+                  id: "opt-1-18",
+                  title: "अध्याय १८: Option चा Premium का बदलतो ?",
+                  summary: "सहा घटक (Spot, Time, Volatility, Interest Rate, Dividend, Supply-Demand) आणि Call/Put वर परिणाम.",
+                  analogy: "Premium म्हणजे विम्याचा हप्ता — जोखीम, वेळ आणि अनिश्चितता वाढल्यास हप्ता बदलतो.",
+                  rules: [
+                    "Spot, Time आणि Volatility हे तीन सर्वात मोठे व प्रभावी घटक आहेत.",
+                    "Time आणि Volatility वाढल्यास Call आणि Put दोघांचे premium वाढतात.",
+                    "Index options मध्ये व्याजदर आणि dividend चा परिणाम सामान्यतः लहान असतो."
+                  ],
+                  table: {
+                    headers: ["घटक वाढल्यास", "Call Premium", "Put Premium"],
+                    rows: [
+                      ["Spot Price", "वाढतो (+)", "कमी होतो (−)"],
+                      ["Time to Expiry", "वाढतो (+)", "वाढतो (+)"],
+                      ["Implied Volatility (IV)", "वाढतो (+)", "वाढतो (+)"],
+                      ["Interest Rate", "थोडा वाढतो", "थोडा कमी होतो"],
+                      ["Dividend", "कमी होतो", "वाढतो"]
+                    ]
+                  },
+                  formula: "Main Drivers = Spot, Time (T), Implied Volatility (IV)",
+                  example: "बाजार वर गेल्यावर Call महाग होतो आणि Put स्वस्त होतो; पण IV अचानक कोसळल्यास Call वरही दबाव येऊ शकतो.",
+                  warning: "फक्त दिशा पाहून trade केल्यास IV आणि Time तुमच्या विरुद्ध गेल्यास तोटा होऊ शकतो.",
+                  qa: [{ q: "Time वाढल्यास Call आणि Put पैकी कोणाचा premium वाढतो?", a: "दोघांचाही (Call आणि Put) premium वाढतो." }],
+                  chart: { title: "Spot वाढल्यावर 25,000 CE vs PE (7d, IV 14%)", yLabel: "Premium (₹)", series: [{ label: "25000 CE", color: "#34d399", points: [{ x: "24800", y: 109 }, { x: "25000", y: 193 }, { x: "25200", y: 310 }] }, { label: "25000 PE", color: "#f87171", points: [{ x: "24800", y: 309 }, { x: "25000", y: 193 }, { x: "25200", y: 110 }] }] }
+                },
+                {
+                  id: "opt-1-19",
+                  title: "अध्याय १९: सहा घटकांचा सविस्तर परिणाम",
+                  summary: "Spot बदल, Time decay वक्र, IV 14%→22% परिणाम, Event मागणी आणि तीन महत्त्वाचे प्रश्न.",
+                  analogy: "मोठ्या घटनांपूर्वी (Budget, RBI, निकाल) विम्याची मागणी वाढल्याने IV फुगतो, आणि घटना संपल्यावर तो कोसळतो.",
+                  rules: [
+                    "उरलेले दिवस कमी होतात तसे शेवटच्या दिवसांत premium वेगाने कमी होतो.",
+                    "Nifty न हलताही IV 14% वरून 22% झाल्यास ATM option ₹193 वरून ₹304 पर्यंत वाढू शकतो.",
+                    "खरेदीपूर्वी नेहमी विचारा: दिशा काय? किती वेगाने? IV/वेळ माझ्या बाजूने आहे का?"
+                  ],
+                  table: {
+                    headers: ["IV (7 दिवस ATM)", "Premium (मॉडेल ₹)"],
+                    rows: [
+                      ["10%", "138"],
+                      ["14%", "193"],
+                      ["18%", "249"],
+                      ["22%", "304"]
+                    ]
+                  },
+                  formula: "Buyer Check = Direction + Speed + Favorable IV/Time",
+                  example: "30 दिवस असताना ATM Call ~₹400 असतो; 7 दिवसांना ~₹193 आणि 1 दिवस उरल्यावर ~₹73 वर येतो.",
+                  warning: "घटनेपूर्वी महाग IV मध्ये option खरेदी केल्यास घटना नंतर IV crush होऊन तोटा होऊ शकतो.",
+                  qa: [{ q: "Nifty स्थिर असताना IV 14% वरून 22% झाल्यास ATM premium वर काय होते?", a: "IV वाढल्याने ATM option चा premium लक्षणीयरीत्या वाढतो (~₹193 वरून ~₹304)." }],
+                  chart: { title: "ATM Call Premium vs Days Left", yLabel: "Premium (₹)", series: [{ label: "ATM CE", color: "#38bdf8", points: [{ x: "30d", y: 400 }, { x: "14d", y: 273 }, { x: "7d", y: 193 }, { x: "3d", y: 127 }, { x: "1d", y: 73 }] }] }
+                },
+                {
+                  id: "opt-1-20",
+                  title: "अध्याय २०: Black-Scholes मूलतत्त्वे",
+                  summary: "पाच इनपुट्स (S, K, T, σ, r), N(d1), N(d2), Put-Call Parity आणि ATM Rule of Thumb.",
+                  analogy: "Black-Scholes हे option ची सैद्धांतिक किंमत मोजण्याचे गणिती मॉडेल आहे; सोपा नियम म्हणजे 0.4 × Spot × IV × √T.",
+                  rules: [
+                    "पाच इनपुट: Spot (S), Strike (K), उरलेला वेळ वर्षांत (T = दिवस ÷ 365), Volatility (σ) आणि व्याजदर (r).",
+                    "N(d2) ≈ expiry ला ITM राहण्याची संभाव्यता आणि N(d1) ≈ Delta.",
+                    "प्रत्यक्ष बाजारात घसरणीची भीती असल्याने खालच्या strikes चा IV जास्त असतो (volatility skew)."
+                  ],
+                  table: {
+                    headers: ["इनपुट", "अर्थ", "उदाहरण मूल्य"],
+                    rows: [
+                      ["S / K", "Spot आणि Strike किंमत", "25,000 / 25,000"],
+                      ["T", "उरलेला वेळ (वर्षांत)", "7 ÷ 365 ≈ 0.01918"],
+                      ["σ (IV)", "Implied Volatility", "14% (0.14)"],
+                      ["r", "व्याजदर", "0 (उदाहरणासाठी)"]
+                    ]
+                  },
+                  formula: "ATM Rule of Thumb ≈ 0.4 × Spot × IV × √T",
+                  example: "0.4 × 25,000 × 0.14 × √(7/365) ≈ 0.4 × 25,000 × 0.14 × 0.1385 ≈ ₹194.",
+                  warning: "मॉडेल bell-curve गृहीत धरते; प्रत्यक्ष बाजारात skew आणि jump risk वेगळे असू शकतात.",
+                  qa: [{ q: "ATM option चा त्वरित अंदाज काढण्याचा सोपा नियम कोणता?", a: "ATM Premium ≈ 0.4 × Spot × IV × √T." }],
+                  chart: { title: "ATM Rule of Thumb vs IV (7d, Spot 25000)", yLabel: "Est. Price (₹)", series: [{ label: "0.4*S*IV*√T", color: "#c084fc", points: [{ x: "10%", y: 139 }, { x: "14%", y: 194 }, { x: "18%", y: 249 }, { x: "22%", y: 305 }] }] }
+                },
+                {
+                  id: "opt-1-21",
+                  title: "अध्याय २१: Implied Volatility (IV) आणि Historical Volatility (HV)",
+                  summary: "HV (मागे पाहणारी), IV (पुढे पाहणारी), India VIX, IV > HV आणि IV < HV चे अर्थ.",
+                  analogy: "HV म्हणजे भूतकाळात लाटा किती होत्या, तर IV म्हणजे पुढे किती वादळ येण्याची अपेक्षा आहे.",
+                  rules: [
+                    "HV = दैनिक % बदलांचा standard deviation × √252 (वार्षिक).",
+                    "India VIX म्हणजे Nifty options वरून काढलेला पुढील 30 दिवसांचा अपेक्षित annualised IV.",
+                    "IV > HV असल्यास options तुलनेने महाग आणि IV < HV असल्यास स्वस्त मानले जातात."
+                  ],
+                  table: {
+                    headers: ["निकष", "HV (Historical)", "IV (Implied)"],
+                    rows: [
+                      ["दृष्टी", "मागे पाहणारी", "पुढे पाहणारी"],
+                      ["स्रोत", "भूतकाळातील भावांचे बदल", "सध्याच्या option premiums मधून"],
+                      ["वापर", "प्रत्यक्ष हालचाल मोजणे", "महाग/स्वस्त किंमत तपासणे"]
+                    ]
+                  },
+                  formula: "HV = Daily % Return StdDev × √252",
+                  example: "दैनिक standard deviation 0.8% असेल तर HV = 0.8 × 15.87 ≈ 12.7% वार्षिक.",
+                  warning: "IV केवळ हालचालीचा आकार दाखवते, दिशा (वर की खाली) नाही.",
+                  qa: [{ q: "HV काढताना √252 का वापरतात?", a: "एका ट्रेडिंग वर्षात साधारण 252 दिवस मानून दैनिक volatility चे वार्षिक रूपांतर करण्यासाठी." }],
+                  chart: { title: "IV vs HV (उदाहरण)", yLabel: "Volatility (%)", series: [{ label: "IV", color: "#38bdf8", points: [{ x: "D1", y: 14 }, { x: "D2", y: 15.5 }, { x: "D3", y: 18 }, { x: "D4", y: 13.5 }] }, { label: "HV", color: "#fbbf24", points: [{ x: "D1", y: 12 }, { x: "D2", y: 13 }, { x: "D3", y: 16.5 }, { x: "D4", y: 11 }] }] }
+                },
+                {
+                  id: "opt-1-22",
+                  title: "अध्याय २२: अपेक्षित हालचाल (Expected Move)",
+                  summary: "1 Standard Deviation अपेक्षित हालचाल (±), 68% range, Straddle संबंध आणि 32% बाहेर जाण्याचा धोका.",
+                  analogy: "1 SD expected move म्हणजे साधारण 68% वेळा भाव त्या range मध्ये राहण्याची शक्यता — पण सुमारे 32% वेळा तो बाहेरही जाऊ शकतो.",
+                  rules: [
+                    "1 SD Expected Move ≈ Spot × IV × √(दिवस ÷ 365).",
+                    "ATM Straddle किंमत साधारण अपेक्षित हालचालीच्या ~0.8 पट असते.",
+                    "Breakeven हालचालीची तुलना नेहमी expected move शी करा."
+                  ],
+                  table: {
+                    headers: ["दिवस (Spot 25,000, IV 14%)", "अपेक्षित हालचाल (±)"],
+                    rows: [
+                      ["1 दिवस", "≈ ±183 points"],
+                      ["7 दिवस", "≈ ±485 points (24,515 ते 25,485)"],
+                      ["30 दिवस", "≈ ±1,003 points"]
+                    ]
+                  },
+                  formula: "1 SD Move ≈ Spot × IV × √(Days ÷ 365)",
+                  example: "Spot 24,000, IV 20%, 30 दिवस → 24,000 × 0.20 × √(30/365) ≈ ±1,376 points.",
+                  warning: "Expected range च्या बाहेर विक्री करणे म्हणजे 100% सुरक्षितता नाही; सुमारे 32% वेळा range तुटू शकते.",
+                  qa: [{ q: "ATM Straddle ₹387 असल्यास 7 दिवसांची अंदाजे हालचाल किती?", a: "सुमारे ±387 ते ±485 points च्या आसपास (modelling नुसार)." }],
+                  chart: { title: "7-Day Expected Range (Spot 25,000, IV 14%)", yLabel: "Probability", series: [{ label: "Bell Curve", color: "#34d399", points: [{ x: "24031", y: 10 }, { x: "24515", y: 60 }, { x: "25000", y: 100 }, { x: "25485", y: 60 }, { x: "25969", y: 10 }] }] }
+                },
+                {
+                  id: "opt-1-23",
+                  title: "अध्याय २३: सराव प्रश्न आणि सारांश (Levels 1-3)",
+                  summary: "Levels 1–3 चे मुख्य मुद्दे, १२ सराव प्रश्नोत्तरे आणि पुढील भागासाठी Checklist.",
+                  analogy: "पाया पक्का झाल्याशिवाय Greeks (Level 4) मध्ये जाणे म्हणजे नकाशा न पाहता वेग वाढवण्यासारखे आहे.",
+                  rules: [
+                    "Level 1 (पाया): Index आकडा आहे; Limit order, spread, खर्च आणि expiry धोके तपासा.",
+                    "Level 2 (मूलतत्त्वे): Call/Put, Buyer/Seller, Intrinsic + Time Value आणि Payoff diagram समजून घ्या.",
+                    "Level 3 (किंमत): Spot, Time, IV, Black-Scholes, IV vs HV आणि Expected Move वापरा."
+                  ],
+                  table: {
+                    headers: ["Level", "मुख्य कौशल्य"],
+                    rows: [
+                      ["Level 1", "Market, Order types, Spread, Charges, Expiry"],
+                      ["Level 2", "CE/PE, Buyer/Seller, Intrinsic/Time, Payoff"],
+                      ["Level 3", "Pricing drivers, Black-Scholes, IV/HV, Expected Move"]
+                    ]
+                  },
+                  formula: "Levels 1–3 Mastery = Risk Awareness + Pricing Math + Discipline",
+                  example: "Spot 25,100 व 25,000 CE premium ₹248 असल्यास Intrinsic = 100 आणि Time Value = 148.",
+                  warning: "केवळ तेच भांडवल वापरा जे गमावले तरी आर्थिक ताण येणार नाही; आधी paper trading करा.",
+                  qa: [{ q: "Nifty 100 points वाढूनही Call तोट्यात का जाऊ शकतो?", a: "Theta क्षय, IV crush किंवा OTM मुळे कमी Delta यामुळे असे होऊ शकते." }],
+                  chart: { title: "Levels 1–3 Readiness Progress", yLabel: "Readiness %", series: [{ label: "Level 1", color: "#38bdf8", points: [{ x: "Start", y: 30 }, { x: "Mid", y: 70 }, { x: "Done", y: 100 }] }, { label: "Level 3", color: "#34d399", points: [{ x: "Start", y: 20 }, { x: "Mid", y: 65 }, { x: "Done", y: 100 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p2",
+              title: "भाग २: Greeks सखोल (Level 4)",
+              desc: "Delta, Gamma, Theta, Vega, Rho, Position Greeks, Delta Hedging, Gamma-Theta आणि P/L Attribution.",
+              lessons: [
+                {
+                  id: "opt-2-1",
+                  title: "अध्याय १: Greeks म्हणजे काय ?",
+                  summary: "Greeks हे option चे 'डॅशबोर्ड' — Spot, Time, IV व व्याजदरातील बदलाची संवेदनशीलता.",
+                  analogy: "कारच्या डॅशबोर्डवर speed, fuel आणि temperature दिसतात; तसे Greeks ट्रेडमधील जोखीम व संवेदनशीलता दाखवतात.",
+                  rules: [
+                    "Greeks ही भविष्यवाणी नसून आत्ताच्या क्षणी असलेली संवेदनशीलता (sensitivity) आहे.",
+                    "Base Setup (उदाहरणे): Spot 25,000, ATM Strike 25,000, 7 दिवस, IV 14%, Lot 75, ATM ~₹193.",
+                    "Buyer आणि Seller ची Greek चिन्हे परस्पर विरुद्ध असतात."
+                  ],
+                  table: {
+                    headers: ["Greek", "कोणत्या बदलाचा परिणाम?", "Short Hand"],
+                    rows: [
+                      ["Delta (Δ)", "Underlying ₹1 बदलल्यास premium", "दिशा / संवेदनशीलता"],
+                      ["Gamma (Γ)", "Spot ₹1 बदलल्यास Delta मधील बदल", "Delta चा वेग"],
+                      ["Theta (Θ)", "1 दिवस गेल्यावर premium बदल", "वेळेचा क्षय"],
+                      ["Vega (ν)", "IV 1% बदलल्यास premium बदल", "Volatility संवेदनशीलता"],
+                      ["Rho (ρ)", "व्याजदर 1% बदलल्यास premium बदल", "व्याजदर परिणाम"]
+                    ]
+                  },
+                  formula: "Lot Impact = Per-Unit Greek Impact × Lot Size",
+                  example: "Premium ₹50 ने वाढल्यास 1 lot (75 units) मध्ये फायदा 50 × 75 = ₹3,750 होतो.",
+                  warning: "Market, वेळ आणि IV बदलल्यावर Greeks सुद्धा सतत बदलतात.",
+                  qa: [{ q: "Long Call ची सामान्य Greek चिन्हे कोणती?", a: "Delta (+), Gamma (+), Theta (−), Vega (+)." }],
+                  chart: { title: "Base Setup ATM Premium (7d, IV 14%)", yLabel: "Price (₹)", series: [{ label: "ATM CE/PE", color: "#38bdf8", points: [{ x: "24800", y: 109 }, { x: "25000", y: 193 }, { x: "25200", y: 310 }] }] }
+                },
+                {
+                  id: "opt-2-2",
+                  title: "अध्याय २: Delta (डेल्टा)",
+                  summary: "Delta श्रेणी (Call 0 ते +1, Put 0 ते −1), ITM/ATM/OTM Delta, संभाव्यता आणि Position Delta.",
+                  analogy: "ATM Call चा Delta ~0.50 म्हणजे Nifty 100 points वाढल्यास premium साधारण ₹50 ने वाढण्याचा अंदाज.",
+                  rules: [
+                    "Call Delta 0 ते +1 आणि Put Delta 0 ते −1 असतो; Future चा Delta नेहमी 1 असतो.",
+                    "Delta ≈ expiry ला ITM राहण्याची ढोबळ संभाव्यता मानली जाते.",
+                    "Position Delta = Delta × Units × Direction (1 lot ATM Call Delta 0.50 → ~37.5 units exposure)."
+                  ],
+                  table: {
+                    headers: ["Strike (7d, Spot 25,000)", "Call Premium", "Call Delta", "Put Delta"],
+                    rows: [
+                      ["24,800 (ITM Call)", "₹309", "0.66", "−0.34"],
+                      ["25,000 (ATM Call)", "₹193", "0.50", "−0.50"],
+                      ["25,200 (OTM Call)", "₹110", "0.34", "−0.66"],
+                      ["25,500 (Far OTM)", "₹39", "0.16", "−0.84"]
+                    ]
+                  },
+                  formula: "Est. ΔPremium ≈ Delta × ΔSpot",
+                  example: "Call Delta 0.40, Nifty +50 pts, Lot 75 → 0.40 × 50 × 75 = ₹1,500 अंदाजे फायदा.",
+                  warning: "Delta 0.20 म्हणजे 80% सुरक्षित असे नव्हे; 20% संभाव्यता म्हणजे 5 पैकी 1 वेळा strike ITM होऊ शकतो.",
+                  qa: [{ q: "Call Delta 0.34 असल्यास त्याच strike च्या Put चा Delta किती?", a: "0.34 − 1 = −0.66 (अंदाजे)." }],
+                  chart: { title: "Delta vs Spot (25,000 Strike, 7d)", yLabel: "Delta", series: [{ label: "Call Delta", color: "#34d399", points: [{ x: "24500", y: 0.16 }, { x: "24800", y: 0.34 }, { x: "25000", y: 0.50 }, { x: "25200", y: 0.68 }, { x: "25500", y: 0.85 }] }, { label: "Put Delta", color: "#f87171", points: [{ x: "24500", y: -0.84 }, { x: "24800", y: -0.66 }, { x: "25000", y: -0.50 }, { x: "25200", y: -0.32 }, { x: "25500", y: -0.15 }] }] }
+                },
+                {
+                  id: "opt-2-3",
+                  title: "अध्याय ३: Gamma (गॅमा)",
+                  summary: "Gamma म्हणजे Delta बदलण्याचा वेग, ATM व expiry जवळ Gamma शिखर आणि Long/Short Gamma.",
+                  analogy: "Delta म्हणजे गाडीचा वेग, तर Gamma म्हणजे accelerator दाबल्यावर वेग वाढण्याचा दर.",
+                  rules: [
+                    "Gamma ATM strikes मध्ये सर्वाधिक आणि expiry जवळ येताना झपाट्याने वाढतो.",
+                    "Long option मध्ये Long Gamma (+) असतो; Seller मध्ये Short Gamma (−) असतो.",
+                    "Short Gamma मध्ये बाजार विरुद्ध गेल्यास Delta व तोटा दोन्ही वेगाने वाढू शकतात."
+                  ],
+                  table: {
+                    headers: ["उरलेले दिवस (ATM)", "Gamma (×10⁻⁴)", "Nifty +100 वर Delta बदल"],
+                    rows: [
+                      ["30 दिवस", "4.0", "0.51 → 0.55"],
+                      ["7 दिवस", "8.2", "0.50 → 0.59"],
+                      ["2 दिवस", "15.4", "0.50 → 0.65"]
+                    ]
+                  },
+                  formula: "New Delta ≈ Old Delta + (Gamma × ΔSpot)",
+                  example: "7 दिवस असताना Gamma ~0.00082 असल्यास Nifty +100 pts वर Delta ~0.08 ने वाढतो.",
+                  warning: "Expiry दिवशी ATM वर naked selling करणे Gamma मुळे अत्यंत धोकादायक ठरते.",
+                  qa: [{ q: "Gamma कुठे सर्वाधिक असतो?", a: "ATM वर आणि expiry जवळ आल्यावर." }],
+                  chart: { title: "ATM Gamma vs Spot by Days Left", yLabel: "Gamma (x1e-4)", series: [{ label: "2d Left", color: "#f87171", points: [{ x: "24600", y: 4 }, { x: "24800", y: 10 }, { x: "25000", y: 15.4 }, { x: "25200", y: 10 }, { x: "25400", y: 4 }] }, { label: "7d Left", color: "#fbbf24", points: [{ x: "24600", y: 5 }, { x: "24800", y: 7.2 }, { x: "25000", y: 8.2 }, { x: "25200", y: 7.2 }, { x: "25400", y: 5 }] }] }
+                },
+                {
+                  id: "opt-2-4",
+                  title: "अध्याय ४: Theta (थीटा)",
+                  summary: "रोजचा वेळेचा क्षय, non-linear decay, OTM% decay आणि Buyer vs Seller परिणाम.",
+                  analogy: "उन्हात ठेवलेला बर्फ जसजसा वेळ जातो तसा वितळतो; तसाच time value रोज वितळतो.",
+                  rules: [
+                    "Theta सरळ रेषेत नसून expiry जवळ येताना वेगाने वाढतो.",
+                    "ATM मध्ये रुपयात Theta जास्त असतो, पण OTM मध्ये टक्केवारीत खूप मोठा असतो.",
+                    "Theta हा calendar days वर आधारित असल्याने शनिवार-रविवारचाही परिणाम किमतीत धरलेला असतो."
+                  ],
+                  table: {
+                    headers: ["उरलेले दिवस", "ATM Premium (₹)", "Theta (₹/दिवस)"],
+                    rows: [
+                      ["7 दिवस", "193", "−13.8"],
+                      ["3 दिवस", "127", "−21.1"],
+                      ["1 दिवस", "73", "−36.5"]
+                    ]
+                  },
+                  formula: "Approx. Time Decay Loss = |Theta| × Days × Lot Size",
+                  example: "Theta −₹20/दिवस, 3 दिवस स्थिर बाजार, Lot 75 → ~20 × 3 × 75 = ₹4,500 अंदाजे तोटा.",
+                  warning: "Theta दररोज वाढत असल्याने 'आजचा Theta × 7' असे सरळ गुणाकार करून 7 दिवसांचा exact अंदाज काढू नये.",
+                  qa: [{ q: "Expiry च्या आधी स्वस्त OTM खरेदी का जोखमीची असते?", a: "वेळ कमी राहिल्यावर OTM चा premium टक्केवारीत खूप वेगाने शून्याकडे झुकतो." }],
+                  chart: { title: "ATM Option Melt Near Expiry", yLabel: "Price (₹)", series: [{ label: "ATM Price", color: "#38bdf8", points: [{ x: "30d", y: 400 }, { x: "14d", y: 273 }, { x: "7d", y: 193 }, { x: "3d", y: 127 }, { x: "1d", y: 73 }] }] }
+                },
+                {
+                  id: "opt-2-5",
+                  title: "अध्याय ५ व ६: Vega (व्हेगा) आणि Rho (रो)",
+                  summary: "Vega (IV 1% बदल), IV Expansion व IV Crush, तसेच व्याजदरासाठी Rho.",
+                  analogy: "वादळाची शक्यता वाढली की विम्याचा हप्ता वाढतो; तसाच IV वाढल्यावर Vega मुळे option महाग होतो.",
+                  rules: [
+                    "Vega ATM वर आणि जास्त दिवस उरलेल्या options मध्ये सर्वाधिक असतो.",
+                    "मोठ्या घटनांपूर्वी IV वाढतो आणि घटना संपल्यावर IV crush होतो; buyer साठी IV crush घातक ठरू शकतो.",
+                    "Rho व्याजदरातील 1% बदलाचा परिणाम दाखवतो; weekly options मध्ये तो नगण्य असतो."
+                  ],
+                  table: {
+                    headers: ["Greek", "उच्च कुठे?", "Buyer परिणाम"],
+                    rows: [
+                      ["Vega", "ATM, जास्त दिवस", "IV वाढल्यास फायदा (+), घटल्यास तोटा (−)"],
+                      ["Rho", "लांब मुदत (LEAPS)", "Call साठी +, Put साठी − (weekly मध्ये नगण्य)"]
+                    ]
+                  },
+                  formula: "Vega P/L ≈ Vega × ΔIV (%) × Lot Size",
+                  example: "Vega 12, IV −2%, Lot 75 → Long option वर 12 × 2 × 75 = ₹1,800 अंदाजे तोटा.",
+                  warning: "IV आधीच खूप जास्त असताना मोठे long options घेण्यापूर्वी IV crush चा धोका तपासा.",
+                  qa: [{ q: "IV crush म्हणजे काय?", a: "मोठी घटना संपल्यावर अनिश्चितता कमी होऊन IV झपाट्याने खाली येणे." }],
+                  chart: { title: "Vega vs Spot (30d vs 7d)", yLabel: "Vega (₹/1% IV)", series: [{ label: "30d Left", color: "#c084fc", points: [{ x: "24500", y: 25 }, { x: "25000", y: 28.6 }, { x: "25500", y: 25 }] }, { label: "7d Left", color: "#34d399", points: [{ x: "24500", y: 8 }, { x: "25000", y: 13.8 }, { x: "25500", y: 8 }] }] }
+                },
+                {
+                  id: "opt-2-6",
+                  title: "अध्याय ७ ते १८: Position Greeks, Hedging, Gamma-Theta व P/L Attribution",
+                  summary: "Multi-leg Net Greeks, Delta Hedging drift, Breakeven daily move, P/L Attribution आणि १० नियम.",
+                  analogy: "P/L Attribution म्हणजे रोज संध्याकाळी नफा-तोटा कोणता Greek (Delta, Gamma, Theta, Vega) घेऊन आला याचे पोस्टमॉर्टेम.",
+                  rules: [
+                    "Position Greek = प्रत्येक leg चा (Greek × Quantity × Direction) यांची बेरीज (Buy = +, Sell = −).",
+                    "Delta hedging मध्ये Gamma मुळे spot हलल्यावर net delta पुन्हा बदलतो; म्हणून re-hedge करावे लागते.",
+                    "Delta-neutral 1-day P/L ≈ 0.5 × Gamma × (ΔS)² + Theta; Breakeven move = √(2 × |Theta| ÷ Gamma)."
+                  ],
+                  table: {
+                    headers: ["Strategy (1 lot = 75)", "Net Delta", "Theta/day", "Vega/1%"],
+                    rows: [
+                      ["Bull Call Spread (25000/25200)", "~+12.0", "−₹80", "~+₹80"],
+                      ["Long Straddle (25000)", "~0", "−₹2,072", "+₹2,072"],
+                      ["Short Iron Condor", "~0", "+₹429", "−₹429"]
+                    ]
+                  },
+                  formula: "ΔPremium ≈ Δ·ΔS + 0.5·Γ·(ΔS)² + Θ·Δt + ν·ΔIV",
+                  example: "Straddle Theta −27.6, Gamma 0.00165 → Breakeven daily move = √(2 × 27.6 ÷ 0.00165) ≈ ±183 points.",
+                  warning: "Delta neutral म्हणजे धोकामुक्त नव्हे; Gamma, Vega आणि gap risk कायम राहतात.",
+                  qa: [{ q: "Buy 1 Call (Δ 0.50, Θ −13.8) + Sell 1 Call (Δ 0.34, Θ −12.7) चे Net Delta किती?", a: "0.50 − 0.34 = +0.16 (प्रति unit)." }],
+                  chart: { title: "1-Day Straddle P/L vs Nifty Move", yLabel: "P/L (₹)", series: [{ label: "1d Straddle", color: "#38bdf8", points: [{ x: "-400", y: 104 }, { x: "-183", y: 0 }, { x: "0", y: -27.6 }, { x: "+183", y: 0 }, { x: "+400", y: 104 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p3",
+              title: "भाग ३: Technical Analysis (Level 5)",
+              desc: "Candlesticks, Patterns, Trend, S/R, आणि स्वतंत्र अध्याय: MA, VWAP, RSI, MACD, Volume Profile/ORB/MTF.",
+              lessons: [
+                {
+                  id: "opt-3-1",
+                  title: "अध्याय १ ते ६: TA पाया, Candlesticks, Patterns, Trend, S/R व Breakout",
+                  summary: "OHLC, Hammer/Shooting Star/Doji/Engulfing, HH-HL Structure, Support/Resistance zones, Role Reversal आणि Retest.",
+                  analogy: "TA म्हणजे अनोळखी शहरात रस्ते व सिग्नल दाखवणारा नकाशा — भविष्य नाही पण संभाव्यतेची जागा दाखवतो.",
+                  rules: [
+                    "प्रत्येक trade आधी 1) Trend काय? 2) Level कुठे? 3) Entry Trigger काय? या तीन प्रश्नांची उत्तरे हवीत.",
+                    "Support/Resistance ही अचूक एका भावाची रेषा नसून zone असतो; तुटलेला resistance अनेकदा support बनतो.",
+                    "Breakout साठी candle close आणि वाढलेला volume महत्त्वाचा; कमी volume चा breakout संशयास्पद असतो."
+                  ],
+                  table: {
+                    headers: ["संकल्पना", "मुख्य अर्थ"],
+                    rows: [
+                      ["Uptrend", "Higher High (HH) + Higher Low (HL)"],
+                      ["Bullish Candle", "Close > Open; लांब lower wick = खरेदी आधार"],
+                      ["Pullback / Retest", "Breakout नंतर पातळीवर परत येऊन टिकणे"]
+                    ]
+                  },
+                  formula: "Candle Body = |Close − Open| | Range = High − Low",
+                  example: "Open 25,000, High 25,080, Low 24,970, Close 25,060 → Bullish candle, Body = 60, Upper wick = 20, Lower wick = 30.",
+                  warning: "फक्त एका candle किंवा pattern वर आंधळा trade घेऊ नका; location व confirmation तपासा.",
+                  qa: [{ q: "Resistance 25,200 वर High 25,215 आणि Close 25,190 असेल तर काय?", a: "Close पातळीच्या खाली असल्याने हा नकार (rejection) मानला जातो, पक्का breakout नाही." }],
+                  chart: { title: "Uptrend HH + HL व Support Zone", yLabel: "Level", series: [{ label: "Price", color: "#34d399", points: [{ x: "L1", y: 25000 }, { x: "H1", y: 25180 }, { x: "HL1", y: 25060 }, { x: "HH2", y: 25260 }, { x: "HL2", y: 25140 }] }] }
+                },
+                {
+                  id: "opt-3-7",
+                  title: "अध्याय ७: Moving Averages (MA — SMA आणि EMA)",
+                  summary: "SMA व EMA गणना सूत्रे, 9/20 EMA, 50 SMA, 200 SMA, Trend Bias, Dynamic S/R आणि Crossovers.",
+                  analogy: "Moving Average म्हणजे मागील भावांची गुळगुळीत रेषा — तात्पुरता गोंगाट कमी करून मुख्य कल दाखवते.",
+                  rules: [
+                    "EMA अलीकडील भावांना जास्त वजन देतो, त्यामुळे SMA पेक्षा वेगाने प्रतिसाद देतो.",
+                    "भाव 20 EMA च्या वर असेल तर अल्पकालीन तेजीचा कल, खाली असल्यास मंदीचा कल मानतात.",
+                    "Sideways बाजारात MA मध्ये whipsaw येतात; MA फक्त trending बाजारात जास्त उपयुक्त."
+                  ],
+                  table: {
+                    headers: ["MA कालावधी", "मुख्य वापर"],
+                    rows: [
+                      ["9 / 20 EMA", "Intraday/Swing कल आणि pullback पातळी"],
+                      ["50 SMA", "मध्यमकालीन कल"],
+                      ["200 SMA", "दीर्घकालीन कल व संस्थात्मक पातळी"]
+                    ]
+                  },
+                  formula: "k = 2 ÷ (N + 1) | EMA_today = (Close × k) + (EMA_prev × (1 − k))",
+                  example: "5 दिवसांचे Close 24,900..25,100 (बेरीज 1,25,000) → 5-day SMA = 25,000. 20 EMA साठी k = 2/21 ≈ 0.0952.",
+                  warning: "MA हे lagging साधन आहे; sideways बाजारात crossover वर खोटे संकेत येऊ शकतात.",
+                  qa: [{ q: "EMA आणि SMA मध्ये काय फरक आहे?", a: "EMA अलीकडील किमतींना अधिक महत्त्व देतो, तर SMA सर्व कालावधींना समान वजन देतो." }],
+                  chart: { title: "Price vs 20 EMA & 50 SMA", yLabel: "Price", series: [{ label: "Price", color: "#38bdf8", points: [{ x: "D1", y: 23500 }, { x: "D2", y: 23750 }, { x: "D3", y: 23950 }, { x: "D4", y: 23820 }, { x: "D5", y: 24020 }] }, { label: "20 EMA", color: "#34d399", points: [{ x: "D1", y: 23480 }, { x: "D2", y: 23650 }, { x: "D3", y: 23850 }, { x: "D4", y: 23810 }, { x: "D5", y: 23940 }] }, { label: "50 SMA", color: "#fbbf24", points: [{ x: "D1", y: 23550 }, { x: "D2", y: 23600 }, { x: "D3", y: 23700 }, { x: "D4", y: 23750 }, { x: "D5", y: 23820 }] }] }
+                },
+                {
+                  id: "opt-3-8",
+                  title: "अध्याय ८: VWAP (Volume Weighted Average Price)",
+                  summary: "VWAP सूत्र, Volume वजन, Intraday Support/Resistance, Mean Reversion आणि Nifty Futures नियम.",
+                  analogy: "दिवसभरात कोणत्या भावावर सर्वाधिक volume झाले याचे वजन देऊन तयार झालेली सरासरी म्हणजे VWAP.",
+                  rules: [
+                    "भाव VWAP च्या वर असल्यास intraday खरेदीदारांचा कल; खाली असल्यास विक्रेत्यांचा कल.",
+                    "Nifty index ला स्वतःचा volume नसल्याने VWAP साठी Nifty Futures चार्ट वापरा.",
+                    "VWAP हा केवळ intraday साधन आहे; daily chart वर त्याचा अर्थ नसतो."
+                  ],
+                  table: {
+                    headers: ["स्थिती", "Intraday अर्थ"],
+                    rows: [
+                      ["Price > VWAP", "खरेदीदारांचा कल; pullback वर आधार मिळू शकतो"],
+                      ["Price < VWAP", "विक्रेत्यांचा कल; वर गेल्यावर resistance येऊ शकतो"],
+                      ["VWAP पासून खूप दूर", "Mean reversion किंवा pullback ची वाट पाहणे योग्य"]
+                    ]
+                  },
+                  formula: "VWAP = Σ(Price × Volume) ÷ Σ(Volume)",
+                  example: "25,000 वर 100, 25,020 वर 300, 25,010 वर 200 units → 1,50,08,000 ÷ 600 ≈ 25,013.3.",
+                  warning: "सकाळच्या सुरुवातीच्या काळात कमी डेटा असल्याने VWAP अस्थिर राहू शकतो.",
+                  qa: [{ q: "Nifty वर VWAP पाहताना कोणत्या चार्टवर पाहावे?", a: "Nifty Futures च्या chart वर (कारण index ला स्वतःचा volume नसतो)." }],
+                  chart: { title: "Intraday Price vs VWAP", yLabel: "Price", series: [{ label: "Price", color: "#34d399", points: [{ x: "9:15", y: 25060 }, { x: "10:30", y: 25040 }, { x: "12:15", y: 25240 }, { x: "14:00", y: 25160 }, { x: "15:15", y: 25175 }] }, { label: "VWAP", color: "#38bdf8", points: [{ x: "9:15", y: 25060 }, { x: "10:30", y: 25068 }, { x: "12:15", y: 25095 }, { x: "14:00", y: 25120 }, { x: "15:15", y: 25131 }] }] }
+                },
+                {
+                  id: "opt-3-9",
+                  title: "अध्याय ९: RSI (Relative Strength Index)",
+                  summary: "RSI (14) सूत्र, 70/30 स्तर, Strong Trend मधील 40–90 / 10–60 पट्टे आणि Bullish/Bearish Divergence.",
+                  analogy: "RSI म्हणजे 0 ते 100 मधील momentum गतीमापक — तो ताण दाखवतो, लगेच उलटफेर नाही.",
+                  rules: [
+                    "RSI > 70 म्हणजे overbought आणि RSI < 30 म्हणजे oversold; पण जोरदार trend मध्ये RSI बराच काळ 70 च्या वर राहू शकतो.",
+                    "Uptrend मध्ये RSI साधारण 40–90 आणि pullback मध्ये 40–50 जवळ आधार देऊ शकतो.",
+                    "Divergence हा केवळ इशारा आहे; price structure तुटल्याशिवाय लगेच trade घेऊ नका."
+                  ],
+                  table: {
+                    headers: ["RSI स्तर / प्रकार", "अर्थ"],
+                    rows: [
+                      ["70 च्या वर", "Overbought; पण जोरदार तेजीत ती पातळी टिकू शकते"],
+                      ["30 च्या खाली", "Oversold; पण जोरदार घसरणीत खाली राहू शकते"],
+                      ["Bearish Divergence", "भाव Higher High करतो, RSI Lower High करतो"]
+                    ]
+                  },
+                  formula: "RSI = 100 − [100 ÷ (1 + RS)] | RS = Avg Gain ÷ Avg Loss",
+                  example: "Avg Gain = 60, Avg Loss = 40 → RS = 1.5 → RSI = 100 − (100 ÷ 2.5) = 60.",
+                  warning: "फक्त RSI 70 च्या वर गेला म्हणून लगेच विक्री किंवा put खरेदी करणे मोठा सापळा ठरू शकतो.",
+                  qa: [{ q: "Avg Gain 30 आणि Avg Loss 60 असल्यास RSI किती?", a: "RS = 0.5 → RSI = 100 − (100 ÷ 1.5) = 33.3." }],
+                  chart: { title: "RSI (14) Oscillator", yLabel: "RSI (0-100)", series: [{ label: "RSI (14)", color: "#c084fc", points: [{ x: "1", y: 35 }, { x: "2", y: 52 }, { x: "3", y: 72 }, { x: "4", y: 64 }, { x: "5", y: 45 }] }] }
+                },
+                {
+                  id: "opt-3-10",
+                  title: "अध्याय १०: MACD (Moving Average Convergence Divergence)",
+                  summary: "MACD Line (12 EMA − 26 EMA), Signal Line (9 EMA), Histogram, Zero Line आणि RSI vs MACD.",
+                  analogy: "दोन वेगवान व मंद EMA मधील अंतर मोजून momentum वाढतोय की कमी होतोय हे सांगणारे साधन म्हणजे MACD.",
+                  rules: [
+                    "MACD Line = 12 EMA − 26 EMA; Signal Line = MACD चा 9 EMA; Histogram = MACD − Signal.",
+                    "MACD ने Signal ला खालून वर छेदल्यास bullish momentum आणि वरून खाली छेदल्यास bearish momentum सूचित होतो.",
+                    "RSI आणि MACD दोन्ही momentum साधने असल्याने एकत्र अनेक लावून गोंधळ करण्यापेक्षा एक निवडून सराव करा."
+                  ],
+                  table: {
+                    headers: ["घटक / संकेत", "अर्थ"],
+                    rows: [
+                      ["MACD > Signal (crossover up)", "तेजीचा momentum सुरू"],
+                      ["MACD < Signal (crossover down)", "मंदीचा momentum सुरू"],
+                      ["Zero Line च्या वर", "सरासरी कल तेजीकडे झुकलेला"]
+                    ]
+                  },
+                  formula: "Histogram = MACD Line − Signal Line",
+                  example: "12 EMA = 25,060 आणि 26 EMA = 25,020 → MACD = +40; Signal = 30 असल्यास Histogram = +10.",
+                  warning: "MACD lagging असल्याने sideways बाजारात खोटे crossovers देतो; structure/level सोबत वापरा.",
+                  qa: [{ q: "MACD Line कशी मोजली जाते?", a: "12-period EMA मधून 26-period EMA वजा करून." }],
+                  chart: { title: "MACD vs Signal Line", yLabel: "Value", series: [{ label: "MACD Line", color: "#38bdf8", points: [{ x: "T1", y: -25 }, { x: "T2", y: 10 }, { x: "T3", y: 55 }, { x: "T4", y: 32 }, { x: "T5", y: -15 }] }, { label: "Signal Line", color: "#fbbf24", points: [{ x: "T1", y: -15 }, { x: "T2", y: 2 }, { x: "T3", y: 42 }, { x: "T4", y: 38 }, { x: "T5", y: -5 }] }] }
+                },
+                {
+                  id: "opt-3-11",
+                  title: "अध्याय ११ ते २०: Volume Profile, PDH/PDL, ORB, Gaps, MTF आणि Trade Plan",
+                  summary: "POC/VAH/VAL, PDH/PDL stop-hunt, ORB, Gap fill/go, Multi-Timeframe (Daily/15m/5m) आणि पूर्ण Trade Plan.",
+                  analogy: "Google Maps वर आधी पूर्ण शहर, मग परिसर आणि मग रस्ता पाहतो — तसेच Multi-Timeframe मध्ये वरून खाली पाहावे.",
+                  rules: [
+                    "POC म्हणजे सर्वाधिक volume झालेला भाव; VAH/VAL म्हणजे 70% volume पट्ट्याची वरची व खालची सीमा.",
+                    "ORB (Opening Range Breakout) मध्ये candle close व volume ची पुष्टी पहा; sideways मध्ये stop लागू शकतात.",
+                    "संपूर्ण Trade Plan मध्ये Entry, Nifty/Premium Stop-loss, Target (R:R ≥ 1:1.5–2), Time Stop व Position Size (≤1% risk) ठरवा."
+                  ],
+                  table: {
+                    headers: ["साधन / संकल्पना", "मुख्य वापर"],
+                    rows: [
+                      ["Volume Profile", "POC, VAH, VAL, HVN/LVN पातळ्या"],
+                      ["PDH / PDL", "कालचा उच्चांक/नीचांक; stop-hunt पासून सावध"],
+                      ["Multi-Timeframe", "मोठा (दिशा) → मध्यम (setup) → छोटा (entry)"]
+                    ]
+                  },
+                  formula: "Gap % = [(Today Open − Prev Close) ÷ Prev Close] × 100",
+                  example: "Entry 25,015, Stop 24,965 (50 pts risk), Target 25,115 (100 pts reward, 2R), Delta 0.5 → ~25 pts premium risk.",
+                  warning: "Gap उघडणीला IV वाढलेला असतो; सकाळी घाईने महाग options खरेदी केल्यास IV crush होऊ शकतो.",
+                  qa: [{ q: "Gap % कसे मोजतात?", a: "(आजचा Open − कालचा Close) ÷ कालचा Close × 100." }],
+                  chart: { title: "Trade Plan: Entry, Stop & Target", yLabel: "Level", series: [{ label: "Price Path", color: "#34d399", points: [{ x: "Prev", y: 24965 }, { x: "BO", y: 25015 }, { x: "Retest", y: 25005 }, { x: "T1", y: 25075 }, { x: "T2", y: 25115 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p4",
+              title: "भाग ४: Option Chain Analysis (Level 6)",
+              desc: "OI, Change in OI, Volume, PCR, Max Pain, OI Buildup, Shifting, IV Skew, Expiry Day आणि मर्यादा.",
+              lessons: [
+                {
+                  id: "opt-4-1",
+                  title: "अध्याय १ ते ५: Option Chain, OI, Change in OI, Volume आणि Strike-wise Analysis",
+                  summary: "Calls/Puts/Strike रचना, Volume vs OI बदल, Call/Put Writing आणि Support/Resistance strikes.",
+                  analogy: "Volume म्हणजे किती वेळा हात बदलले, तर OI म्हणजे किती contracts अजून खुले आहेत.",
+                  rules: [
+                    "Change in OI = आजचा OI − कालचा OI; नवीन सहभाग ओळखण्यासाठी ताजा Chg OI महत्त्वाचा.",
+                    "Call OI वाढत असताना premium कमी होत असेल तर Call Writing (संभाव्य resistance); Put OI वाढत असताना premium कमी होत असेल तर Put Writing (संभाव्य support).",
+                    "सर्व strikes मध्ये हरवून न जाता ATM च्या दोन्ही बाजूंना प्रमुख strikes व volume तपासा."
+                  ],
+                  table: {
+                    headers: ["Volume", "OI बदल", "अर्थ"],
+                    rows: [
+                      ["जास्त", "मोठी वाढ (+)", "नवीन positions व सक्रिय सहभाग"],
+                      ["जास्त", "बदल नाही / कमी", "Intraday उघड-बंद किंवा positions बंद होणे"],
+                      ["कमी", "कमी", "कमी liquidity व रुंद spread चा धोका"]
+                    ]
+                  },
+                  formula: "Change in OI = Today OI − Previous OI",
+                  example: "कालचा OI 31.2 L आणि आज बदल +9.8 L असल्यास आजचा OI = 41.0 L होतो.",
+                  warning: "एकट्या OI वरून 'हाच bullish/bearish' असा थेट अंदाज बांधू नका; प्रत्येक contract ला दोन बाजू असतात.",
+                  qa: [{ q: "Volume आणि OI मध्ये मुख्य फरक काय?", a: "Volume म्हणजे झालेले एकूण व्यवहार, तर OI म्हणजे अजून न बंद झालेले खुले contracts." }],
+                  chart: { title: "Strike-wise OI (Lakhs)", yLabel: "OI (L)", series: [{ label: "Call OI", color: "#f87171", points: [{ x: "24800", y: 18 }, { x: "25000", y: 27 }, { x: "25200", y: 41 }, { x: "25400", y: 22 }] }, { label: "Put OI", color: "#34d399", points: [{ x: "24800", y: 31 }, { x: "25000", y: 29 }, { x: "25200", y: 12 }, { x: "25400", y: 4 }] }] }
+                },
+                {
+                  id: "opt-4-6",
+                  title: "अध्याय ६ ते १९: PCR, Max Pain, OI Buildup, Shifting, IV Skew व Checklist",
+                  summary: "PCR (Put OI ÷ Call OI), Max Pain payout, 4 Buildup quadrants, Rolling, Expiry day आणि १० OI सापळे.",
+                  analogy: "Max Pain म्हणजे expiry ला writers चा एकूण payout सर्वात कमी जिथे येतो तो संदर्भ बिंदू — पण हा केवळ संदर्भ आहे, हमी नाही.",
+                  rules: [
+                    "PCR = एकूण Put OI ÷ एकूण Call OI; टोकाच्या पातळीवर contrarian किंवा trend संदर्भ तपासताना बदलता कल पहा.",
+                    "Price UP + OI UP = Long Buildup; Price DOWN + OI UP = Short Buildup; Price UP + OI DOWN = Short Covering; Price DOWN + OI DOWN = Long Unwinding.",
+                    "OI भिंती सरकू शकतात (rolling/shifting) आणि expiry दिवशी डेटा वेगाने बदलतो; price action व risk management सोबत वापरा."
+                  ],
+                  table: {
+                    headers: ["Price", "OI", "Buildup प्रकार"],
+                    rows: [
+                      ["वाढतो (↑)", "वाढतो (↑)", "Long Buildup (नवीन खरेदी / तेजी)"],
+                      ["घटतो (↓)", "वाढतो (↑)", "Short Buildup (नवीन विक्री / मंदी)"],
+                      ["वाढतो (↑)", "कमी होतो (↓)", "Short Covering (अल्पजीवी उसळी)"],
+                      ["घटतो (↓)", "कमी होतो (↓)", "Long Unwinding (खरेदीदार बाहेर)"]
+                    ]
+                  },
+                  formula: "PCR (OI) = Total Put OI ÷ Total Call OI",
+                  example: "Put OI 170 L आणि Call OI 203 L असेल तर PCR = 170 ÷ 203 ≈ 0.84.",
+                  warning: "Expiry दिवशी OI भिंती व Max Pain वेगाने बदलू शकतात; naked selling टाळा.",
+                  qa: [{ q: "Max Pain वर थेट trade करणे सुरक्षित आहे का?", a: "नाही; तो केवळ एक loose reference आहे, थेट trade साठी price action व risk management आवश्यक." }],
+                  chart: { title: "Writers Payout vs Expiry Price (Max Pain)", yLabel: "Payout", series: [{ label: "Payout", color: "#fbbf24", points: [{ x: "24700", y: 36100 }, { x: "24900", y: 18800 }, { x: "25000", y: 17200 }, { x: "25200", y: 30000 }, { x: "25400", y: 61800 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p5",
+              title: "भाग ५: IV आणि Volatility Analysis (Level 7)",
+              desc: "IV Rank, IV Percentile, IV Expansion & Crush, Volatility Skew, Term Structure, Event Volatility, HV vs IV आणि Mean Reversion.",
+              lessons: [
+                {
+                  id: "opt-5-1",
+                  title: "अध्याय १ ते ५: IV मूलतत्त्वे, IV Rank, IV Percentile, IV Crush आणि Skew",
+                  summary: "India VIX, IV Rank vs Percentile फरक, Event IV Crush, Put Skew आणि काल्पनिक/मॉडेल उदाहरणे.",
+                  analogy: "IV म्हणजे बाजाराच्या 'हवामानाचा अंदाज' आणि premium म्हणजे विम्याचा हप्ता; वादळ संपल्यावर हप्ता (IV) उतरतो.",
+                  rules: [
+                    "IV Rank (1-yr high-low मधील स्थान) आणि IV Percentile (किती टक्के दिवस IV आजपेक्षा कमी होता) हे दोघेही तपासा.",
+                    "घटनेपूर्वी IV वाढतो (expansion) आणि घटनेनंतर वेगाने कोसळतो (crush).",
+                    "घसरणीच्या भीतीमुळे index मध्ये खालच्या strikes (Puts) चा IV सामान्यतः जास्त असतो (skew)."
+                  ],
+                  table: {
+                    headers: ["मेट्रिक", "सूत्र / अर्थ"],
+                    rows: [
+                      ["IV Rank", "[(Today IV − 1Y Low) ÷ (1Y High − 1Y Low)] × 100"],
+                      ["IV Percentile", "(1Y मध्ये IV आजपेक्षा कमी असलेल्या दिवसांची संख्या ÷ एकूण दिवस) × 100"],
+                      ["Implied Move", "≈ ATM Straddle किंमत"]
+                    ]
+                  },
+                  formula: "IV Rank = [(IV_now − IV_min) ÷ (IV_max − IV_min)] × 100",
+                  example: "1Y min 10, max 25, आज 15 → IV Rank = (15 − 10) ÷ (25 − 10) × 100 = 33.3%.",
+                  warning: "IV Rank 80% आहे म्हणून थेट naked विक्री करणे धोक्यात येऊ शकते; event व trend तपासा.",
+                  qa: [{ q: "IV Rank आणि IV Percentile मध्ये काय फरक?", a: "IV Rank उच्चांक-नीचांकातील स्थान दाखवतो, तर IV Percentile किती टक्के दिवस IV कमी होता ते सांगतो." }],
+                  chart: { title: "Volatility Skew (Strike vs IV %)", yLabel: "IV (%)", series: [{ label: "Market Skew", color: "#38bdf8", points: [{ x: "24000", y: 16.5 }, { x: "24400", y: 15.3 }, { x: "25000", y: 14.0 }, { x: "25600", y: 13.4 }, { x: "26000", y: 13.3 }] }] }
+                },
+                {
+                  id: "opt-5-6",
+                  title: "अध्याय ६ ते १५: Term Structure, Event Volatility, HV vs IV, Strategy Selection व Checklist",
+                  summary: "Contango vs Backwardation, Event Straddle P/L, Volatility Risk Premium (VRP), Mean Reversion आणि १५ सामान्य चुका.",
+                  analogy: "IV ला रबरी बँडसारखे समजा — ताणला जातो आणि कालांतराने सरासरीकडे परत येतो, पण परतीची नेमकी वेळ ठरलेली नसते.",
+                  rules: [
+                    "Contango (शांत बाजार: दूरचा IV जास्त) vs Backwardation (तणाव/घबराट: जवळचा IV जास्त).",
+                    "IV > HV म्हणजे options तुलनेने महाग (VRP); IV < HV म्हणजे स्वस्त.",
+                    "कमी IV म्हणजे सुरक्षित नाही आणि जास्त IV म्हणजे खरेदीच करायची नाही असे नाही; risk व payoff तपासा."
+                  ],
+                  table: {
+                    headers: ["Term Structure", "रचना", "संकेत"],
+                    rows: [
+                      ["Contango", "जवळचा IV कमी, दूरचा IV जास्त", "सामान्य / शांत बाजार"],
+                      ["Backwardation", "जवळचा IV जास्त, दूरचा IV कमी", "तात्काळ तणाव किंवा घटना अपेक्षित"]
+                    ]
+                  },
+                  formula: "VRP Context = Compare Forward Expectation (IV) vs Realized (HV)",
+                  example: "घटनेपूर्वी IV 20% असताना Straddle ₹552 आणि घटनेनंतर IV 14% झाल्यावर Nifty स्थिर राहिल्यास मोठा IV crush तोटा होऊ शकतो.",
+                  warning: "घटनेपूर्वी naked option विक्री केल्यास रात्री/सकाळी मोठ्या gap मध्ये stop-loss काम न करण्याचा धोका असतो.",
+                  qa: [{ q: "Backwardation कधी दिसते?", a: "जवळच्या काळात मोठी घटना किंवा घबराट असताना जवळच्या expiry चा IV वाढल्यावर." }],
+                  chart: { title: "Contango vs Backwardation", yLabel: "IV (%)", series: [{ label: "Calm (Contango)", color: "#34d399", points: [{ x: "7d", y: 13 }, { x: "30d", y: 14.2 }, { x: "90d", y: 15.2 }, { x: "180d", y: 15.8 }] }, { label: "Stress (Backwardation)", color: "#f87171", points: [{ x: "7d", y: 24 }, { x: "30d", y: 20 }, { x: "90d", y: 17.5 }, { x: "180d", y: 16.5 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p6",
+              title: "भाग ६: २१ Options Strategies (Level 8)",
+              desc: "Beginner, Intermediate आणि Advanced strategies: Spreads, Straddle/Strangle, Iron Condor, Butterfly, Calendar, Diagonal, Ratio, Jade Lizard.",
+              lessons: [
+                {
+                  id: "opt-6-1",
+                  title: "अध्याय १ ते ३: Strategy Card, Defined vs Undefined Risk आणि Beginner Strategies (1–4)",
+                  summary: "८ Strategy Card घटक, Defined vs Undefined Risk, Long Call, Long Put, Covered Call आणि Protective Put.",
+                  analogy: "स्वयंपाकात एकेक घटक वेगळा असतो, पण योग्य मिश्रणाने चव ठरते; तसेच legs जोडून हवा तसा payoff तयार करता येतो.",
+                  rules: [
+                    "प्रत्येक strategy चे 8 घटक जाणून घ्या: Setup, Max Profit, Max Loss, Breakeven, Greeks, IV Sensitivity, Time Decay, Adjustment & Exit.",
+                    "सुरुवातीला किमान काही महिने फक्त Defined Risk strategies (spreads, iron condor, long options) वापरा.",
+                    "Naked option selling मध्ये मोठे नुकसान होऊ शकते; आधी paper trading करा."
+                  ],
+                  table: {
+                    headers: ["Beginner Strategy", "दृष्टिकोन", "जोखीम प्रकार"],
+                    rows: [
+                      ["Long Call", "तेजी (भाव वेगाने वर)", "Defined (Premium)"],
+                      ["Long Put", "मंदी (भाव वेगाने खाली)", "Defined (Premium)"],
+                      ["Covered Call", "तटस्थ ते हलकी तेजी (underlying सह)", "Underlying + Call"],
+                      ["Protective Put", "धरणारा + घसरण विमा", "Defined"]
+                    ]
+                  },
+                  formula: "Debit Spread Max Loss = Net Debit Paid | Credit Spread Max Profit = Net Credit Received",
+                  example: "25,000 CE @190 Long → Max Loss ₹190/unit (75 lot = ₹14,250), Breakeven 25,190.",
+                  warning: "तोट्यातील trade मध्ये averaging down करून जोखीम वाढवू नका.",
+                  qa: [{ q: "नवशिक्यांनी कोणत्या प्रकारच्या strategies पासून सुरुवात करावी?", a: "Defined-risk strategies आणि paper trading पासून." }],
+                  chart: { title: "Covered Call vs Protective Put (Spot 25000)", yLabel: "P/L (₹)", series: [{ label: "Covered Call", color: "#34d399", points: [{ x: "24600", y: -300 }, { x: "24900", y: 0 }, { x: "25200", y: 300 }, { x: "25500", y: 300 }] }, { label: "Protective Put", color: "#38bdf8", points: [{ x: "24600", y: -295 }, { x: "24800", y: -295 }, { x: "25095", y: 0 }, { x: "25400", y: 295 }] }] }
+                },
+                {
+                  id: "opt-6-4",
+                  title: "अध्याय ४ ते ९: Vertical Spreads, Straddle/Strangle, Condor, Butterfly, Calendar, Ratio व Jade Lizard",
+                  summary: "Bull/Bear Call & Put Spreads, Long/Short Straddle & Strangle, Iron Condor, Iron Butterfly, Calendar/Diagonal, Ratio & Jade Lizard.",
+                  analogy: "Wings (खरेदी केलेले दूरचे options) जोडून credit trade मधील कमाल तोटा आधीच मर्यादित करता येतो.",
+                  rules: [
+                    "Bull Call Spread (debit) व Bull Put Spread (credit) मध्यम/तटस्थ-तेजी दृष्टिकोनासाठी वापरतात.",
+                    "Iron Condor आणि Iron Butterfly range-bound बाजारासाठी defined-risk पर्याय आहेत.",
+                    "Short Straddle/Strangle, Ratio Spread व Jade Lizard (naked put) मध्ये मोठा/अमर्याद धोका लक्षात ठेवा."
+                  ],
+                  table: {
+                    headers: ["Strategy", "प्रमुख दृष्टिकोन", "जोखीम"],
+                    rows: [
+                      ["Bull Call / Bull Put Spread", "तेजी / तटस्थ-तेजी", "Defined"],
+                      ["Bear Put / Bear Call Spread", "मंदी / तटस्थ-मंदी", "Defined"],
+                      ["Iron Condor / Butterfly", "Range-bound / Pinning", "Defined"],
+                      ["Calendar / Diagonal", "Term structure / Time decay", "Defined"],
+                      ["Short Straddle / Ratio / Jade Lizard", "विविध (naked leg सह)", "Undefined"]
+                    ]
+                  },
+                  formula: "Iron Condor Max Loss = Spread Width − Net Credit",
+                  example: "Iron Condor (200 width, 105 credit) → Max Profit ₹105, Max Loss ₹95/unit, Breakevens 24,695 व 25,305.",
+                  warning: "प्रत्येक adjustment मध्ये brokerage व slippage खर्च आणि नवीन धोका येतो; आधी ठरवलेल्या योजनेनुसारच करा.",
+                  qa: [{ q: "Jade Lizard मध्ये वरच्या बाजूला जोखीम का नसते?", a: "मिळालेला net credit call spread च्या रुंदीपेक्षा जास्त किंवा समान ठेवला तर वरच्या बाजूला तोटा होत नाही." }],
+                  chart: { title: "Iron Condor Payoff Profile (24800/25200 Shorts)", yLabel: "P/L (₹)", series: [{ label: "Iron Condor", color: "#fbbf24", points: [{ x: "24500", y: -95 }, { x: "24695", y: 0 }, { x: "24800", y: 105 }, { x: "25200", y: 105 }, { x: "25305", y: 0 }, { x: "25500", y: -95 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p7",
+              title: "भाग ७: Futures + Options & Advanced Price Action (Levels 9–10)",
+              desc: "Futures Margin, MTM, Basis, Rollover, Hedging, Synthetics, Put-Call Parity, Arbitrage, Liquidity Zones व Expiry Day.",
+              lessons: [
+                {
+                  id: "opt-7-1",
+                  title: "अध्याय १ ते ९: Futures, Margin, MTM, Basis, Hedging, Synthetics, Put-Call Parity व Arbitrage",
+                  summary: "Futures obligations, daily Mark-to-Market, Futures − Spot Basis, Synthetic Long/Short आणि Put-Call Parity.",
+                  analogy: "MTM म्हणजे दररोजच्या हिशोबाची पावती — नफा/तोटा रोज रोख मार्जिनमध्ये समायोजित होतो.",
+                  rules: [
+                    "Basis = Futures Price − Spot Price; expiry जवळ येताना basis शून्याकडे जातो.",
+                    "Put-Call Parity: Call − Put ≈ Spot − Strike (योग्य दराच्या जवळ); यातील विसंगती संधी/तपासणी दर्शवते.",
+                    "Synthetic positions आणि hedging वापरताना margin, rollover आणि खर्चाचा ताळमेळ तपासा."
+                  ],
+                  table: {
+                    headers: ["संकल्पना", "अर्थ"],
+                    rows: [
+                      ["Mark-to-Market (MTM)", "दररोजच्या बंद भावानुसार नफा-तोटा हिशोब"],
+                      ["Basis", "Futures किंमत आणि Spot किंमत यातील फरक"],
+                      ["Rollover", "चालू contract बंद करून पुढील contract मध्ये जाणे"]
+                    ]
+                  },
+                  formula: "Basis = Futures Price − Spot Price",
+                  example: "Spot 25,000 आणि Strike 24,800 वर Call ₹313, Put ₹113 → 313 − 113 = 200 = Spot − Strike.",
+                  warning: "Leverage मुळे MTM तोटा वेगाने वाढू शकतो; पुरेसा margin cushion ठेवा.",
+                  qa: [{ q: "Expiry च्या दिवशी Futures आणि Spot मधील Basis कडे काय होते?", a: "Expiry जवळ येताना basis कमी होऊन शून्याच्या आसपास येतो." }],
+                  chart: { title: "Futures vs Spot Convergence", yLabel: "Basis", series: [{ label: "Basis", color: "#38bdf8", points: [{ x: "25d Left", y: 140 }, { x: "15d Left", y: 85 }, { x: "5d Left", y: 28 }, { x: "Expiry", y: 2 }] }] }
+                },
+                {
+                  id: "opt-7-10",
+                  title: "अध्याय १० ते १९: Market Structure, Liquidity Zones, Traps, Opening & Expiry Day",
+                  summary: "Break of structure, stop-hunt liquidity zones, false breakouts, opening volatility आणि expiry day playbook.",
+                  analogy: "जिथे अनेक stop-loss लावलेले असतात तिथे भाव खेचला जाणे किंवा थोडा धक्का देऊन परतणे याला liquidity trap म्हणतात.",
+                  rules: [
+                    "Breakout/Breakdown नंतर भाव पुन्हा पातळीत परतल्यास trap असू शकतो; close आणि volume पुष्टी तपासा.",
+                    "सकाळच्या सुरुवातीला व expiry दिवशी gap/gamma/spread धोके जास्त असतात.",
+                    "Price action + OI + Greeks + risk rules एकत्र जुळल्याशिवाय मोठा trade घेऊ नका."
+                  ],
+                  table: {
+                    headers: ["टप्पा", "धोका / लक्ष"],
+                    rows: [
+                      ["Opening Session", "Gap, IV बदल, सुरुवातीचे false breakouts"],
+                      ["Mid-Session", "Range किंवा trend continuation तपासणी"],
+                      ["Expiry Afternoon", "Gamma acceleration व झटपट हालचाली"]
+                    ]
+                  },
+                  formula: "High-Probability Setup = Structure + Liquidity + Risk Control",
+                  example: "Resistance च्या वर फक्त wick जाऊन भाव परतल्यास buyers अडकण्याची शक्यता असते; close ची वाट पाहा.",
+                  warning: "सकाळी 9:15 वाजताच भावनेच्या भरात मोठा trade घेणे टाळा.",
+                  qa: [{ q: "False breakout कसा टाळता येतो?", a: "Candle close, volume पुष्टी आणि retest/structure तपासून." }],
+                  chart: { title: "Stop-Hunt / Trap vs Valid Move", yLabel: "Price", series: [{ label: "Valid Breakout", color: "#34d399", points: [{ x: "1", y: 100 }, { x: "2", y: 105 }, { x: "3", y: 108 }, { x: "4", y: 112 }] }, { label: "Trap Wick", color: "#f87171", points: [{ x: "1", y: 100 }, { x: "2", y: 106 }, { x: "3", y: 98 }, { x: "4", y: 95 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p8",
+              title: "भाग ८: Risk Management आणि Position Sizing (Level 11)",
+              desc: "1% Risk Rule, Lot Sizing, Daily/Weekly/Monthly Loss Limits, Drawdown Recovery आणि Capital Protection.",
+              lessons: [
+                {
+                  id: "opt-8-1",
+                  title: "अध्याय १ ते ८: 1% Risk Rule, Lot Sizing, Drawdown गणित आणि Loss Limits",
+                  summary: "भांडवल रक्षण, 1% प्रति trade जोखीम, drawdown recovery असममितता आणि trading थांबवण्याचे नियम.",
+                  analogy: "50% भांडवल गमावल्यावर मूळ पातळीवर परत येण्यासाठी 100% नफा कमवावा लागतो — म्हणून आधी तोटा रोखा.",
+                  rules: [
+                    "प्रत्येक trade मध्ये एकूण भांडवलाच्या 1% (किंवा त्याहून कमी) जोखीम ठेवा.",
+                    "Max Lots = Floor[Risk Amount (₹) ÷ (Stop Points × Lot Size)].",
+                    "Daily किंवा Monthly loss limit गाठल्यावर त्या दिवसाचा/महिन्याचा व्यापार थांबवा."
+                  ],
+                  table: {
+                    headers: ["Drawdown %", "मूळ भांडवलावर येण्यासाठी हवा नफा %"],
+                    rows: [
+                      ["10%", "11.1%"],
+                      ["25%", "33.3%"],
+                      ["50%", "100.0%"]
+                    ]
+                  },
+                  formula: "Lots = Floor[ (Capital × Risk%) ÷ (SL Points × Lot Size) ]",
+                  example: "भांडवल ₹5,00,000, 1% जोखीम = ₹5,000; SL 25 pts, Lot 75 → प्रति lot जोखीम ₹1,875 → 5,000 ÷ 1,875 = 2.67 → 2 lots (₹3,750 max loss).",
+                  warning: "एक loss झाला की आकार दुप्पट करून नुकसान भरून काढण्याचा प्रयत्न कधीही करू नका.",
+                  qa: [{ q: "50% drawdown नंतर मूळ भांडवलावर येण्यासाठी किती % नफा लागतो?", a: "100% नफा लागतो." }],
+                  chart: { title: "Drawdown vs Recovery Gain Needed (%)", yLabel: "Gain Needed %", series: [{ label: "Recovery %", color: "#f87171", points: [{ x: "10% DD", y: 11.1 }, { x: "20% DD", y: 25.0 }, { x: "30% DD", y: 42.9 }, { x: "50% DD", y: 100.0 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p9",
+              title: "भाग ९: Trading Psychology आणि Discipline (Level 12)",
+              desc: "FOMO, Revenge Trading, Overtrading, Loss Aversion, Confirmation Bias, Journal आणि Emotional Circuit Breakers.",
+              lessons: [
+                {
+                  id: "opt-9-1",
+                  title: "अध्याय १ ते ८: FOMO, Revenge Trading, Overtrading, Biases आणि शिस्त",
+                  summary: "भावनांचे नियंत्रण, जर्नल विश्लेषण, नियम मोडल्यावर कृती आणि शांत निर्णय प्रक्रिया.",
+                  analogy: "ट्रेडिंगमध्ये सर्वात मोठा शत्रू बाजार नसून आपला स्वतःचा घाई, राग आणि लोभ असतो.",
+                  rules: [
+                    "चालू गाडीत चढण्याचा FOMO आणि तोट्यानंतरचा Revenge Trade या दोन्ही गोष्टी टाळा.",
+                    "प्रत्येक trade च्या आधी checklist आणि trade नंतर journal मध्ये कारण व भावना लिहा.",
+                    "सलग losses किंवा भावनिक अस्वस्थता जाणवल्यास स्क्रीनपासून दूर जाऊन आढावा घ्या."
+                  ],
+                  table: {
+                    headers: ["मानसिक सापळा", "उपाय"],
+                    rows: [
+                      ["FOMO", "Setup व pullback/confirmation ची वाट पाहा"],
+                      ["Revenge Trading", "Daily/Monthly loss limit आणि trading बंद करणे"],
+                      ["Overtrading", "दिवसातील कमाल trades मर्यादित ठेवणे"]
+                    ]
+                  },
+                  formula: "Discipline Score = (Trades Following All Rules ÷ Total Trades) × 100",
+                  example: "20 पैकी 18 trades मध्ये सर्व नियम पाळल्यास Discipline Score = 90% होतो.",
+                  warning: "नियम मोडून मिळालेला नफा घातक सवय लावतो; प्रक्रियेला प्राधान्य द्या.",
+                  qa: [{ q: "Revenge trading कशी टाळता येते?", a: "आधीच ठरवलेली loss limit पाळून तोट्यानंतर लगेच नवीन trade न घेता विश्रांती घेऊन." }],
+                  chart: { title: "Rule Adherence vs Net Outcome", yLabel: "Score", series: [{ label: "Discipline", color: "#34d399", points: [{ x: "W1", y: 55 }, { x: "W2", y: 70 }, { x: "W3", y: 82 }, { x: "W4", y: 90 }] }] }
+                }
+              ]
+            },
+            {
+              id: "opt-p10",
+              title: "भाग १०: Backtesting, Advanced Options आणि १२ महिन्यांचा Roadmap (Levels 13–15)",
+              desc: "Historical Backtesting, Walk-forward/Slippage, Expectancy, Tax/Compliance आणि १२ महिन्यांचा टप्प्याटप्प्याने प्रवास.",
+              lessons: [
+                {
+                  id: "opt-10-1",
+                  title: "अध्याय १ ते ८: Backtesting, Expectancy, Compliance आणि १२ महिन्यांचा Roadmap",
+                  summary: "नियम backtest करणे, slippage/charges समाविष्ट करणे, Expectancy मोजणे आणि १ ते १२ महिन्यांचा अभ्यासक्रम.",
+                  analogy: "इमारत बांधण्यापूर्वी आराखडा आणि चाचणी आवश्यक असते; तसेच खऱ्या पैशापूर्वी backtest व paper trade आवश्यक.",
+                  rules: [
+                    "Backtest मध्ये brokerage, taxes आणि slippage चा समावेश करा; आदर्श शून्य-खर्च आकड्यांवर विश्वास ठेवू नका.",
+                    "Expectancy = (Win% × Avg Win) − (Loss% × Avg Loss); सकारात्मक expectancy दीर्घकाळ टिकण्यासाठी आवश्यक.",
+                    "महिना १–३: पाया व paper trade; महिना ४–६: defined-risk spreads व Greeks; महिना ७–१२: शिस्त व टप्प्याटप्प्याने आकार."
+                  ],
+                  table: {
+                    headers: ["कालावधी", "मुख्य फोकस"],
+                    rows: [
+                      ["महिने 1–3", "Levels 1–5 अभ्यास व paper trading"],
+                      ["महिने 4–6", "Option chain, IV, defined-risk strategies व Greeks"],
+                      ["महिने 7–12", "Journal review, risk management आणि टप्प्याटप्प्याने प्रगती"]
+                    ]
+                  },
+                  formula: "Expectancy = (Win Probability × Avg Win) − (Loss Probability × Avg Loss)",
+                  example: "40% win (avg +₹3,000) आणि 60% loss (avg −₹1,200) → (0.4×3000) − (0.6×1200) = 1200 − 720 = +₹480/trade.",
+                  warning: "F&O कर, audit व SEBI/NSE नियमांसाठी अधिकृत मार्गदर्शक तत्त्वे आणि CA सल्ला तपासा.",
+                  qa: [{ q: "Backtesting मध्ये slippage का विचारात घ्यावा?", a: "प्रत्यक्ष बाजारात अपेक्षित भावापेक्षा थोडा फरक पडत असल्याने खरा निकाल मोजण्यासाठी." }],
+                  chart: { title: "12-Month Skill & Process Roadmap", yLabel: "Mastery %", series: [{ label: "Process Mastery", color: "#38bdf8", points: [{ x: "M1", y: 20 }, { x: "M3", y: 45 }, { x: "M6", y: 70 }, { x: "M9", y: 85 }, { x: "M12", y: 95 }] }] }
+                }
+              ]
+            }
+          ]
+        },
+
+        swing: {
+          id: "swing",
+          title: "Swing Trading Mastery",
+          subtitle: "भाग १ ते ९ · संपूर्ण मराठी कोर्स (Parts 1–9)",
+          badge: "SWING COURSE · PARTS 1–9",
+          parts: [
+            {
+              id: "sw-p1",
+              title: "भाग १: शेअर बाजार मूलतत्त्वे (धडा १ ते १०)",
+              desc: "सर्व १० स्वतंत्र धडे: शेअर, NSE/BSE/SEBI, Demat/Trading, शब्दकोश, ऑर्डर प्रकार, ट्रेडिंग प्रकार, अॅप वापर, खर्च/कर व सुरक्षा.",
+              lessons: [
+                {
+                  id: "sw-1-1",
+                  title: "धडा १: शेअर बाजार म्हणजे काय ?",
+                  summary: "शेअर मालकी, कंपन्या बाजारात का येतात, Primary vs Secondary Market, मागणी-पुरवठा आणि नफ्याचे मार्ग.",
+                  analogy: "सुपरमार्केटसाठी भांडवल उभारताना मालक हिशे वाटून देतो; तसेच कंपनी शेअर्सद्वारे भागधारक बनवते.",
+                  rules: [
+                    "Primary Market (IPO) मध्ये कंपनी पहिल्यांदा शेअर्स विकते; Secondary Market मध्ये रोजची खरेदी-विक्री होते.",
+                    "शेअरचा भाव मागणी आणि पुरवठा यावर ठरतो.",
+                    "स्विंग ट्रेडर मुख्यतः भाव वाढीतून (Capital Gain) मिळणाऱ्या नफ्यावर लक्ष ठेवतो."
+                  ],
+                  table: {
+                    headers: ["मुद्दा", "Primary Market", "Secondary Market"],
+                    rows: [
+                      ["व्यवहार", "IPO द्वारे नवीन शेअर्स", "बाजारातील शेअर्सची खरेदी-विक्री"],
+                      ["पैसे कोणाकडे", "कंपनीकडे", "विकणाऱ्या गुंतवणूकदाराकडे"],
+                      ["Swing Trading", "नाही", "हो, येथेच होते"]
+                    ]
+                  },
+                  formula: "Ownership Share = Bought Shares ÷ Total Company Shares",
+                  example: "1,00,000 शेअर्सपैकी 1,000 शेअर्स घेतल्यास कंपनीत 1% मालकी हिस्सा मिळतो.",
+                  warning: "भाव वाढतो तसा कमीही होतो; नफ्याची कोणतीही हमी नसते.",
+                  qa: [{ q: "स्विंग ट्रेडरचा मुख्य नफा कशातून होतो?", a: "स्वस्तात घेऊन भाव वाढल्यावर विकण्याच्या भावातील फरकातून (Capital Gain)." }],
+                  chart: { title: "मागणी-पुरवठा आणि शेअर भाव", yLabel: "Price (₹)", series: [{ label: "Share Price", color: "#34d399", points: [{ x: "D1", y: 100 }, { x: "D2", y: 106 }, { x: "D3", y: 103 }, { x: "D4", y: 115 }] }] }
+                },
+                {
+                  id: "sw-1-2",
+                  title: "धडा २: भारतीय शेअर बाजाराची रचना",
+                  summary: "NSE, BSE, SEBI, व्यवहार पूर्ण होण्याची पायरीबद्ध प्रक्रिया (T+1), Nifty/Sensex, वेळ व Circuit Limit.",
+                  analogy: "भाजी मंडईसारखेच शेअर बाजार हे नियमबद्ध व्यासपीठ आहे; SEBI तिथला नियामक आहे.",
+                  rules: [
+                    "नवशिक्यांनी जास्त liquidity साठी NSE वर व्यवहार करावेत; नियमित सत्र 9:15 ते 3:30 असते.",
+                    "सामान्यतः T+1 दिवशी खरेदी केलेले शेअर्स Demat खात्यात दिसतात.",
+                    "Circuit limit मुळे एका दिवसात भाव ठराविक टक्केवारीपलीकडे हलत नाही."
+                  ],
+                  table: {
+                    headers: ["सत्र", "वेळ (IST)"],
+                    rows: [
+                      ["Pre-open", "सकाळी 9:00 ते 9:15"],
+                      ["Normal Market", "सकाळी 9:15 ते दुपारी 3:30"],
+                      ["बंद दिवस", "शनिवार, रविवार व सुट्ट्या"]
+                    ]
+                  },
+                  formula: "Settlement = T + 1 (व्यवहार दिवसानंतरचा पुढील कामकाजाचा दिवस)",
+                  example: "Circuit limit 10% आणि मागील close ₹100 असल्यास आज भाव ₹90 ते ₹110 च्या पट्ट्यात राहतो.",
+                  warning: "Lower circuit मध्ये अडकलेला शेअर विकणे कठीण होऊ शकते; कमी volume चे शेअर्स टाळा.",
+                  qa: [{ q: "SEBI चे मुख्य काम काय आहे?", a: "गुंतवणूकदारांचे संरक्षण, नियम बनवणे आणि बाजार पारदर्शक व सुरक्षित ठेवणे." }],
+                  chart: { title: "Circuit Band उदाहरण (Base ₹100, ±10%)", yLabel: "Price (₹)", series: [{ label: "Upper Limit", color: "#34d399", points: [{ x: "Open", y: 110 }, { x: "Close", y: 110 }] }, { label: "Lower Limit", color: "#f87171", points: [{ x: "Open", y: 90 }, { x: "Close", y: 90 }] }] }
+                },
+                {
+                  id: "sw-1-3",
+                  title: "धडा ३: Demat आणि Trading खाते",
+                  summary: "बँक, Trading आणि Demat खात्यांचे नाते, KYC कागदपत्रे, Discount vs Full-Service broker आणि सुरक्षा नियम.",
+                  analogy: "बँक म्हणजे पैशाची तिजोरी, Trading खाते म्हणजे खरेदी-विक्रीची खिडकी, आणि Demat म्हणजे शेअर्सचे कपाट.",
+                  rules: [
+                    "PAN, Aadhaar, बँक तपशील व e-Sign द्वारे खाते सुरू होते.",
+                    "OTP, PIN, TPIN किंवा password कोणालाही देऊ नका; Demat खात्यात Nominee अवश्य नोंदवा.",
+                    "शेअर विकल्यावर DP शुल्क लागू होते; ब्रोकरचे शुल्क तक्ते तपासा."
+                  ],
+                  table: {
+                    headers: ["खाते", "कार्य"],
+                    rows: [
+                      ["Bank Account", "पैसे येणे व जाणे"],
+                      ["Trading Account", "ऑर्डर देण्याची खिडकी"],
+                      ["Demat Account", "शेअर्स डिजिटल स्वरूपात साठवणे"]
+                    ]
+                  },
+                  formula: "Digital Holding = Demat Account (Paperless)",
+                  example: "CNC delivery मधून घेतलेले शेअर्स Demat खात्यात जमा होतात आणि विकल्यावर DP charge लागतो.",
+                  warning: "कोणत्याही अनधिकृत व्यक्तीला खाते चालवायला किंवा पैसे दुप्पट करण्यास देऊ नका.",
+                  qa: [{ q: "Demat हा शब्द कशावरून आला आहे?", a: "Dematerialised (कागदविरहित) या शब्दावरून." }],
+                  chart: { title: "तीन खात्यांचा समन्वय", yLabel: "Flow", series: [{ label: "Activity Level", color: "#38bdf8", points: [{ x: "Bank", y: 60 }, { x: "Trading", y: 85 }, { x: "Demat", y: 75 }] }] }
+                },
+                {
+                  id: "sw-1-4",
+                  title: "धडा ४: शेअर बाजारातील मूलभूत शब्द",
+                  summary: "OHLC, LTP, Bid/Ask/Spread, Volume, Liquidity, Market Depth, Bull/Bear, Market Cap, EPS व P/E.",
+                  analogy: "कोणत्याही विषयात पुढे जाण्यापूर्वी त्या विषयाची परिभाषा (LTP, Bid-Ask, Volume, Market Cap) नीट समजून घ्यावी लागते.",
+                  rules: [
+                    "स्विंग ट्रेडिंगमध्ये Close भाव अत्यंत महत्त्वाचा असतो; जास्त Volume म्हणजे चांगली Liquidity.",
+                    "Market Cap = शेअरचा भाव × एकूण शेअर्सची संख्या (Large/Mid/Small cap).",
+                    "सुरुवातीला Large Cap आणि Liquid शेअर्सवरच लक्ष केंद्रित करा."
+                  ],
+                  table: {
+                    headers: ["गट", "ढोबळ वर्गवारी"],
+                    rows: [
+                      ["Large Cap", "पहिल्या 100 कंपन्या (तुलनेने स्थिर)"],
+                      ["Mid Cap", "101 ते 250 कंपन्या"],
+                      ["Small Cap", "251 व पुढील कंपन्या (जास्त अस्थिर)"]
+                    ]
+                  },
+                  formula: "Market Cap = Share Price × Total Shares",
+                  example: "भाव ₹500 आणि एकूण शेअर्स 10 कोटी असल्यास Market Cap = ₹5,000 कोटी.",
+                  warning: "कमी liquidity असलेल्या शेअर्समध्ये spread मोठा आणि slippage जास्त असू शकतो.",
+                  qa: [{ q: "OHLC चा अर्थ काय आहे?", a: "Open, High, Low, Close." }],
+                  chart: { title: "OHLC किंमत रचना", yLabel: "Price (₹)", series: [{ label: "OHLC Path", color: "#34d399", points: [{ x: "Open", y: 100 }, { x: "Low", y: 97 }, { x: "High", y: 112 }, { x: "Close", y: 109 }] }] }
+                },
+                {
+                  id: "sw-1-5",
+                  title: "धडा ५: ऑर्डरचे प्रकार",
+                  summary: "Market, Limit, Stop-Loss (SL / SL-M), GTT, CNC vs MIS vs NRML आणि Day/IOC/AMO.",
+                  analogy: "GTT म्हणजे तुम्ही ठरवलेल्या भावाला स्पर्श होईपर्यंत (कमाल ठराविक कालावधी) तत्पर राहणारी स्वयंचलित सूचना.",
+                  rules: [
+                    "नवशिक्यांनी शक्यतो Limit Order वापरावी आणि प्रत्येक trade सोबत Stop-loss लावावा.",
+                    "स्विंग ट्रेडिंगसाठी पूर्ण पैसे देऊन डिलिव्हरी घेणारा CNC प्रकार वापरतात.",
+                    "ऑर्डर दाबण्यापूर्वी quantity, भाव व side (Buy/Sell) पुन्हा तपासा."
+                  ],
+                  table: {
+                    headers: ["Product Type", "वापर"],
+                    rows: [
+                      ["CNC", "Delivery स्विंग ट्रेडिंग / गुंतवणूक"],
+                      ["MIS", "Intraday margin trade"],
+                      ["NRML", "F&O normal position"]
+                    ]
+                  },
+                  formula: "Planned Loss (₹) = (Entry − Stop-Loss) × Shares",
+                  example: "₹100 ला घेतलेला शेअर ₹95 SL वर 200 शेअर्स घेतल्यास कमाल नियोजित तोटा = (100 − 95) × 200 = ₹1,000.",
+                  warning: "Stop-loss शिवाय कोणताही trade घेऊ नका.",
+                  qa: [{ q: "स्विंग ट्रेडिंगसाठी कोणता product type योग्य आहे?", a: "CNC (Cash & Carry)." }],
+                  chart: { title: "Entry ₹100, SL ₹95, Target ₹115", yLabel: "Price (₹)", series: [{ label: "Price", color: "#38bdf8", points: [{ x: "SL", y: 95 }, { x: "Entry", y: 100 }, { x: "Mid", y: 107 }, { x: "Target", y: 115 }] }] }
+                },
+                {
+                  id: "sw-1-6",
+                  title: "धडा ६: ट्रेडिंगचे प्रकार",
+                  summary: "Scalping, Intraday, Swing, Positional व Investing तुलना, Swing चे फायदे-तोटे आणि Cash vs F&O.",
+                  analogy: "समुद्रातील लाटेवर स्वार होऊन मधला मोठा टप्पा पार करणाऱ्या सर्फरसारखे Swing Trading काही दिवस ते आठवडे चालते.",
+                  rules: [
+                    "Swing Trading नोकरी/व्यवसाय करणाऱ्यांसाठी सोयीचे असते, पण रात्रभर gap risk राहतो.",
+                    "नवशिक्यांनी F&O टाळून Cash Market CNC मध्ये सुरुवात करावी.",
+                    "Trading आणि Investing चे भांडवल व नियम वेगळे ठेवा."
+                  ],
+                  table: {
+                    headers: ["पद्धत", "साधारण कालावधी"],
+                    rows: [
+                      ["Intraday", "एकाच दिवसात बंद"],
+                      ["Swing Trading", "काही दिवस ते काही आठवडे"],
+                      ["Investing", "वर्षानुवर्षे"]
+                    ]
+                  },
+                  formula: "Risk : Reward = Risk per Share : Potential Reward per Share",
+                  example: "₹200 ला घेऊन SL ₹192 आणि Target ₹220 ठेवल्यास जोखीम ₹8 आणि नफा ₹20 (R:R = 1:2.5).",
+                  warning: "तोट्यातील स्विंग ट्रेडला 'आता गुंतवणूक करतो' असे म्हणून नियम मोडू नका.",
+                  qa: [{ q: "Swing Trading चा मुख्य कालावधी किती असतो?", a: "काही दिवस ते काही आठवडे." }],
+                  chart: { title: "Swing Wave उदाहरण", yLabel: "Price (₹)", series: [{ label: "Swing", color: "#34d399", points: [{ x: "1", y: 200 }, { x: "2", y: 212 }, { x: "3", y: 206 }, { x: "4", y: 220 }] }] }
+                },
+                {
+                  id: "sw-1-7",
+                  title: "धडा ७: ट्रेडिंग अॅप आणि प्लॅटफॉर्म वापरणे",
+                  summary: "Watchlist, Orders, Holdings, Positions, Charts, GTT, Fat Finger Error, Market Depth आणि मोफत साधने.",
+                  analogy: "ऑर्डर दाबण्यापूर्वी 5 सेकंद थांबून तपासणी करणे हे 'Fat Finger Error' (चुकीचा शून्य किंवा भाव) टाळण्याचे कवच आहे.",
+                  rules: [
+                    "सुरुवातीला 10–20 liquid शेअर्सची Watchlist ठेवा आणि NSE symbol निवडा.",
+                    "Market depth मधून Bid/Offer रांग आणि संभाव्य slippage पाहा.",
+                    "TradingView व NSE वेबसाइटसारख्या मोफत साधनांचा वापर करा."
+                  ],
+                  table: {
+                    headers: ["अॅप विभाग", "दिसणारी माहिती"],
+                    rows: [
+                      ["Holdings", "Demat मधील delivery शेअर्स"],
+                      ["Positions", "सध्याची खुली position"],
+                      ["Orders / GTT", "पूर्ण/प्रलंबित ऑर्डर व GTT"]
+                    ]
+                  },
+                  formula: "Safe Order Flow = NSE → CNC → Limit → Verify → Place → GTT SL",
+                  example: "3,000 शेअर्स Market ने घेतल्यास top offer संपून पुढील भावांवर order गेल्याने slippage येऊ शकते.",
+                  warning: "घाईत quantity किंवा price मध्ये चुकीचा आकडा टाकू नका.",
+                  qa: [{ q: "Demat मधील delivery शेअर्स कुठे दिसतात?", a: "Holdings विभागात." }],
+                  chart: { title: "Market Depth Bids vs Offers", yLabel: "Shares", series: [{ label: "Bids", color: "#34d399", points: [{ x: "100.0", y: 1500 }, { x: "99.95", y: 2200 }, { x: "99.90", y: 900 }] }, { label: "Offers", color: "#f87171", points: [{ x: "100.05", y: 800 }, { x: "100.10", y: 1200 }, { x: "100.15", y: 2500 }] }] }
+                },
+                {
+                  id: "sw-1-8",
+                  title: "धडा ८: खर्च, चार्जेस आणि कर (मूलभूत माहिती)",
+                  summary: "STT, Exchange charges, SEBI fee, Stamp duty, GST, DP charge, निव्वळ नफा आणि STCG/LTCG ओळख.",
+                  analogy: "ट्रेडचा खरा निकाल हा gross नफ्यातून सर्व शुल्क वजा केल्यावर मिळणारा net नफा असतो.",
+                  rules: [
+                    "Net Profit = Gross Profit − Total Charges.",
+                    "शेअर 12 महिन्यांच्या आत विकल्यास STCG आणि 12 महिन्यांहून जास्त काळ ठेवल्यास LTCG कर नियम लागू होतात.",
+                    "Contract notes व वार्षिक tax P&L रिपोर्ट जपून ठेवा."
+                  ],
+                  table: {
+                    headers: ["खर्च घटक", "लागू होण्याची वेळ"],
+                    rows: [
+                      ["STT", "खरेदी व विक्री व्यवहारांवर"],
+                      ["Stamp Duty", "खरेदीच्या बाजूला"],
+                      ["DP Charge", "Demat मधून शेअर्स विकताना"]
+                    ]
+                  },
+                  formula: "Net Profit = Gross Profit − Charges",
+                  example: "100 शेअर्स ₹500 ला घेऊन ₹520 ला विकल्यास gross ₹2,000 नफा; सुमारे ₹129 खर्च वजा केल्यास net ~₹1,871.",
+                  warning: "कर व शुल्क दर बदलू शकतात; प्रत्यक्ष व्यवहारापूर्वी calculator व CA सल्ला तपासा.",
+                  qa: [{ q: "STCG आणि LTCG मध्ये कालावधीचा निकष काय आहे?", a: "12 महिने (त्याच्या आत विकल्यास STCG, त्यापेक्षा जास्त ठेवल्यास LTCG)." }],
+                  chart: { title: "Gross vs Net Swing Trade (₹)", yLabel: "Amount (₹)", series: [{ label: "Breakdown", color: "#38bdf8", points: [{ x: "Gross", y: 2000 }, { x: "Charges", y: 129 }, { x: "Net", y: 1871 }] }] }
+                },
+                {
+                  id: "sw-1-9",
+                  title: "धडा ९: जोखीम आणि फसवणुकीपासून संरक्षण",
+                  summary: "Market, Company, Gap, Liquidity, Leverage व Behavioural जोखीम; टिप्स ग्रुप, Pump & Dump व सायबर सुरक्षा.",
+                  analogy: "बाजारात '100% हमखास नफा' सांगणारे दावे आणि वैयक्तिक UPI वर पैसे मागणे हे धोक्याचे स्पष्ट इशारे आहेत.",
+                  rules: [
+                    "फक्त गमावता येणारेच पैसे वापरा; कर्ज, दागिने किंवा घरखर्चाचे पैसे ट्रेडिंगमध्ये लावू नका.",
+                    "सल्लागाराची SEBI नोंदणी अधिकृत वेबसाइटवर तपासा; पासवर्ड/OTP/PIN कोणालाही देऊ नका.",
+                    "सायबर फसवणूक झाल्यास 1930 हेल्पलाइन व SEBI SCORES प्रणालीचा आधार घ्या."
+                  ],
+                  table: {
+                    headers: ["धोक्याची खूण", "योग्य कृती"],
+                    rows: [
+                      ["हमखास नफा / 20-30% मासिक हमी", "लगेच दूर राहा; असा नफा हमखास नसतो"],
+                      ["वैयक्तिक खाते / UPI वर पैसे मागणी", "पैसे देऊ नका"],
+                      ["लॉगिन / OTP मागणे", "कधीही शेअर करू नका"]
+                    ]
+                  },
+                  formula: "Capital Safety = Only Risk-Free Surplus Capital + Stop-Loss",
+                  example: "कमी liquid शेअरमध्ये अचानक प्रचार करून भाव वाढवून नंतर विक्री करणे (Pump & Dump) यात नवशिके अडकतात.",
+                  warning: "कोणत्याही टिप्स ग्रुपवर आंधळा विश्वास ठेवून मोठी रक्कम गुंतवू नका.",
+                  qa: [{ q: "सायबर फसवणूक झाल्यास कोणती हेल्पलाइन आहे?", a: "राष्ट्रीय सायबर गुन्हे हेल्पलाइन 1930." }],
+                  chart: { title: "सुरक्षित भांडवल वाटप (%)", yLabel: "Share %", series: [{ label: "Allocation", color: "#34d399", points: [{ x: "Emergency", y: 50 }, { x: "Core Sav", y: 35 }, { x: "Trading", y: 15 }] }] }
+                },
+                {
+                  id: "sw-1-10",
+                  title: "धडा १०: भाग १ चा सराव आणि सारांश",
+                  summary: "भाग १ सारांश, २५ MCQ, थोडक्यात उत्तरे, सराव गणिते, प्रात्यक्षिक असाइनमेंट आणि शब्दकोश.",
+                  analogy: "पायातील प्रत्येक धड्याची गणिते व सराव स्वतः सोडवल्यावरच पुढील भागाची इमारत भक्कम उभी राहते.",
+                  rules: [
+                    "सराव गणिते: Market Cap = भाव × शेअर्स, % बदल = [(नवा − जुना) ÷ जुना] × 100.",
+                    "चुका वहीत लिहा आणि 90%+ अचूकतेनंतरच पुढील भागाकडे जा.",
+                    "सर्व संज्ञा (CNC, GTT, OHLC, STT, STCG) उजळणीत पक्क्या करा."
+                  ],
+                  table: {
+                    headers: ["सराव गणित", "उत्तर"],
+                    rows: [
+                      ["भाव ₹250, शेअर्स 20 कोटी → Market Cap", "₹5,000 कोटी"],
+                      ["Entry ₹400, SL ₹388, 50 शेअर्स → SL तोटा", "₹600"],
+                      ["Close ₹80 वरून ₹84 → बदल %", "+5%"]
+                    ]
+                  },
+                  formula: "% Change = [(New Value − Old Value) ÷ Old Value] × 100",
+                  example: "Circuit 10%, मागील close ₹150 → Upper limit ₹165 आणि Lower limit ₹135.",
+                  warning: "उत्तर पाहण्यापूर्वी स्वतः हाताने गणित सोडवण्याचा सराव करा.",
+                  qa: [{ q: "भाग १ पूर्ण झाल्यावर काय तपासले पाहिजे?", a: "शेअर, IPO, NSE/SEBI, Order types, खर्च व सुरक्षितता नियम स्पष्ट समजले आहेत का ते." }],
+                  chart: { title: "भाग १ सराव अचूकता लक्ष्य", yLabel: "Score %", series: [{ label: "Practice Score", color: "#34d399", points: [{ x: "Set 1", y: 65 }, { x: "Set 2", y: 80 }, { x: "Set 3", y: 92 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p2",
+              title: "भाग २: स्विंग ट्रेडिंग परिचय (धडा १ ते १०)",
+              desc: "Swing High/Low, Long-only धोरण, स्व-चाचणी, 1% Position Size, दिनक्रम, जीवनचक्र, Win Rate गणित व ३० दिवसांचा प्लॅन.",
+              lessons: [
+                {
+                  id: "sw-2-1",
+                  title: "धडा १ ते ३: स्विंग संकल्पना, स्व-चाचणी आणि भांडवल / 1% Position Size",
+                  summary: "Swing High/Low, Uptrend/Downtrend, फक्त Long-only धोरण, Self-Test आणि 1% Position Size गणित.",
+                  analogy: "सर्फर संपूर्ण समुद्र पार न करता योग्य लाटेवर स्वार होतो; तसेच स्विंग ट्रेडर भावाची एक मजबूत लाट पकडतो.",
+                  rules: [
+                    "Uptrend म्हणजे वाढते तळ (Higher Lows) आणि वाढती शिखरे (Higher Highs).",
+                    "Cash Market मध्ये आपण फक्त खरेदी-बाजूचे (Long) स्विंग ट्रेड करतो.",
+                    "Position Size = स्वीकारलेला तोटा ÷ (Entry − Stop-loss)."
+                  ],
+                  table: {
+                    headers: ["भांडवल", "1% जोखीम", "Entry ₹200, SL ₹190 शेअर्स"],
+                    rows: [
+                      ["₹50,000", "₹500", "50 शेअर्स (₹10,000)"],
+                      ["₹1,00,000", "₹1,000", "100 शेअर्स (₹20,000)"],
+                      ["₹2,00,000", "₹2,000", "200 शेअर्स (₹40,000)"]
+                    ]
+                  },
+                  formula: "Position Size (Shares) = Risk Amount (₹) ÷ (Entry − Stop-Loss)",
+                  example: "भांडवल ₹1,00,000, 1% जोखीम = ₹1,000; Entry ₹200, SL ₹190 → 1,000 ÷ 10 = 100 शेअर्स.",
+                  warning: "कर्ज काढून, क्रेडिट कार्डने किंवा घरखर्चाच्या पैशाने कधीही ट्रेडिंग करू नका.",
+                  qa: [{ q: "Uptrend कसा ओळखतात?", a: "जेव्हा प्रत्येक नवीन Swing Low आणि Swing High मागीलपेक्षा वर तयार होतो." }],
+                  chart: { title: "Uptrend Swing Highs & Lows", yLabel: "Price (₹)", series: [{ label: "Price", color: "#34d399", points: [{ x: "L1", y: 100 }, { x: "H1", y: 115 }, { x: "L2", y: 108 }, { x: "H2", y: 125 }, { x: "L3", y: 118 }, { x: "H3", y: 135 }] }] }
+                },
+                {
+                  id: "sw-2-4",
+                  title: "धडा ४ ते १०: दिनक्रम, ट्रेड जीवनचक्र, Win Rate गणित, प्लॅन व ३० दिवसांचा सराव",
+                  summary: "संध्याकाळचा शांत निर्णय दिनक्रम, ६ टप्पे, ABC Ltd उदाहरण, 40% Win Rate गणित, जर्नल व 30-day roadmap.",
+                  analogy: "पायलट विमान उडवण्यापूर्वी Checklist वाचतो; तसे प्रत्येक ट्रेडपूर्वी लिखित Checklist पाळावी.",
+                  rules: [
+                    "निर्णय संध्याकाळी बाजार बंद असताना घ्या; सकाळी बाजार उघडताच घाई टाळा.",
+                    "40% Win Rate आणि 1:2 R:R असेल तरी 10 trades मध्ये (4×2,000 − 6×1,000) = +₹2,000 नफा होतो.",
+                    "30 दिवस: दिवस 1–7 तयारी, 8–14 निरीक्षण, 15–21 Paper Trading, 22–30 आढावा."
+                  ],
+                  table: {
+                    headers: ["Risk : Reward", "Break-even Win Rate (खर्च वगळून)"],
+                    rows: [
+                      ["1 : 1", "> 50.0%"],
+                      ["1 : 2", "> 33.3%"],
+                      ["1 : 3", "> 25.0%"]
+                    ]
+                  },
+                  formula: "Win Rate % = (Winning Trades ÷ Total Trades) × 100",
+                  example: "ABC Ltd: Entry ₹500 (50 शेअर्स), SL ₹480 (जोखीम ₹1,000), Target ₹550 (नफा ₹2,500) → R:R = 1:2.5.",
+                  warning: "मासिक तोटा मर्यादा (उदा. 5%) गाठल्यास revenge trading न करता त्या महिन्यापुरते थांबा.",
+                  qa: [{ q: "Win Rate 70% असूनही तोटा केव्हा होऊ शकतो?", a: "जेव्हा नफा खूप लहान (उदा. ₹300) आणि तोटा मोठा (उदा. ₹1,000) घेतला जातो." }],
+                  chart: { title: "10 Trades: 40% Win @ 1:2 R:R vs 70% Win @ 1:0.3 R:R", yLabel: "Net ₹", series: [{ label: "Net P&L (₹)", color: "#38bdf8", points: [{ x: "40% @ 1:2", y: 2000 }, { x: "70% @ 1:0.3", y: -900 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p3",
+              title: "भाग ३: चार्ट वाचन (धडा १ ते १०)",
+              desc: "Candlestick वाचन, Timeframe Top-Down, Support/Resistance Role Reversal, Trendline/Channel, Volume, Gap जोखीम व ५ पायऱ्या.",
+              lessons: [
+                {
+                  id: "sw-3-1",
+                  title: "धडा १ ते ५: Candlestick, Timeframe (Weekly/Daily), Support/Resistance व Trendline",
+                  summary: "OHLC मेणबत्ती अवयव, Close Position %, Top-Down पद्धत, S/R Zones, Role Reversal, Trendline व Channel.",
+                  analogy: "चेंडू जमिनीवर आदळून उसळतो (Support) आणि छताला लागून खाली येतो (Resistance).",
+                  rules: [
+                    "Weekly चार्टवर दिशा ठरवा आणि Daily चार्टवर Entry, Stop-loss व Target शोधा.",
+                    "Support आणि Resistance हे पट्टे (Zone) असतात; तुटलेली Resistance पातळी नंतर Support बनू शकते.",
+                    "Uptrend Line वाढत्या तळांना जोडते; किमान 2 बिंदू व 3 स्पर्शांनी ती सिद्ध होते."
+                  ],
+                  table: {
+                    headers: ["मेणबत्ती वैशिष्ट्य", "अर्थ"],
+                    rows: [
+                      ["लांब Bullish Body", "दिवसभर खरेदीदारांचे वर्चस्व"],
+                      ["लांब वरची Wick", "वरच्या पातळीवर विक्रीचा दबाव"],
+                      ["लांब खालची Wick", "खालच्या पातळीवर खरेदीचा आधार"]
+                    ]
+                  },
+                  formula: "Close Position % = [(Close − Low) ÷ (High − Low)] × 100",
+                  example: "Open ₹100, High ₹112, Low ₹98, Close ₹110 → Body = 10, Range = 14, Close Position ≈ 86%.",
+                  warning: "चार्टवर 15–20 रेषा ओढून गोंधळ करू नका; सर्वात स्पष्ट 2–4 पातळ्या पुरेशा.",
+                  qa: [{ q: "Role Reversal म्हणजे काय?", a: "मजबूत Resistance पातळी breakout नंतर भाव परत आल्यावर Support म्हणून काम करणे." }],
+                  chart: { title: "Role Reversal: Resistance → Support", yLabel: "Price (₹)", series: [{ label: "Price", color: "#38bdf8", points: [{ x: "1", y: 95 }, { x: "2", y: 100 }, { x: "3", y: 97 }, { x: "4", y: 106 }, { x: "5", y: 101 }, { x: "6", y: 112 }] }] }
+                },
+                {
+                  id: "sw-3-6",
+                  title: "धडा ६ ते १०: Volume, Gap जोखीम, ५ पायऱ्यांची चार्ट वाचन पद्धत व सराव",
+                  summary: "Volume सरासरी तुलना, Gap Up/Down व Stop-loss परिणाम, Confluence, ५ पायऱ्या आणि Hindsight Bias.",
+                  analogy: "गर्दीत हजारो लोक एकाच वेळी ओरडले तर आवाज दूरवर जातो — चार्टवर Volume हाच सहभागाचा आवाज आहे.",
+                  rules: [
+                    "Breakout + जास्त Volume = मजबूत संकेत; Uptrend मध्ये Pullback + कमी Volume = निरोगी.",
+                    "Gap Down मुळे भाव Stop-loss च्या थेट खाली उघडून नियोजनापेक्षा जास्त तोटा होऊ शकतो.",
+                    "५ पायऱ्या: Nifty कल → शेअरचा मोठा कल → Daily पातळ्या → मेणबत्ती + Volume → योजना (R:R ≥ 1:2)."
+                  ],
+                  table: {
+                    headers: ["परिस्थिती", "संकेत"],
+                    rows: [
+                      ["Breakout + जास्त Volume", "मजबूत सहभाग"],
+                      ["Breakout + कमी Volume", "संशयास्पद / Fake breakout शक्यता"],
+                      ["Pullback + कमी Volume", "निरोगी विश्रांती"]
+                    ]
+                  },
+                  formula: "Gap % = [(Today Open − Prev Close) ÷ Prev Close] × 100",
+                  example: "Entry ₹300, SL ₹290 (120 शेअर्स, नियोजित तोटा ₹1,200); भाव ₹280 वर Gap Down उघडल्यास प्रत्यक्ष तोटा ₹2,400 होतो.",
+                  warning: "कंपनीच्या तिमाही निकालाच्या आधी नवीन स्विंग ट्रेड घेणे टाळा.",
+                  qa: [{ q: "Confluence म्हणजे काय?", a: "Uptrend, Support पट्टा, कमी volume pullback आणि Bullish मेणबत्ती असे अनेक संकेत एकाच दिशेने जुळणे." }],
+                  chart: { title: "Breakout + Pullback + Support Confluence", yLabel: "Price (₹)", series: [{ label: "Price", color: "#34d399", points: [{ x: "1", y: 185 }, { x: "2", y: 204 }, { x: "3", y: 215 }, { x: "4", y: 205 }, { x: "5", y: 222 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p4",
+              title: "भाग ४: Candlestick आणि चार्ट पॅटर्न (धडा १ ते १०)",
+              desc: "५ सुवर्ण नियम, 1/2/3-candle patterns आणि Continuation/Reversal Chart Patterns (Flag, Triangle, Cup & Handle, Double Top/Bottom, H&S).",
+              lessons: [
+                {
+                  id: "sw-4-1",
+                  title: "धडा १ ते ५: Candlestick Patterns (Hammer, Engulfing, Doji, Morning/Evening Star)",
+                  summary: "Pattern वापरण्याचे ५ नियम, १/२/३ मेणबत्त्यांचे प्रमुख Patterns आणि पूर्ण Hammer उदाहरण.",
+                  analogy: "एक मेणबत्ती एकटी फार काही सांगत नाही; ती घसरणीनंतर Support जवळ आली आहे का ते महत्त्वाचे.",
+                  rules: [
+                    "५ नियम: कल (Trend), जागा (Location), पुष्टी (Confirmation), Volume आणि Risk:Reward (≥ 1:2).",
+                    "Hammer (घसरणीनंतर तेजी) व Hanging Man (वाढीनंतर सावधान) यांचा आकार सारखा पण अर्थ कलावर अवलंबून.",
+                    "Bullish Engulfing आणि Morning Star हे मजबूत तेजीचे उलटफेर संकेत देतात."
+                  ],
+                  table: {
+                    headers: ["Pattern", "प्रकार", "आपली कृती"],
+                    rows: [
+                      ["Hammer / Bullish Engulfing / Morning Star", "तेजी उलटफेर", "Support जवळ पुष्टीनंतर खरेदी विचार"],
+                      ["Shooting Star / Bearish Engulfing / Evening Star", "मंदी उलटफेर", "नवीन खरेदी टाळा / बाहेर पडण्याचा विचार"],
+                      ["Doji / Spinning Top", "अनिश्चितता", "थांबा आणि पुढील मेणबत्ती पाहा"]
+                    ]
+                  },
+                  formula: "Position Size = Risk Amount ÷ (Pattern Entry − Pattern Low SL)",
+                  example: "Support ₹120 जवळ Hammer: Entry ₹123, SL ₹117, Target ₹138 → जोखीम ₹6, नफा ₹15 (R:R = 1:2.5).",
+                  warning: "Three White Soldiers दिसेपर्यंत भाव खूप वर गेलेला असतो; घाई न करता pullback ची वाट पाहा.",
+                  qa: [{ q: "Doji मेणबत्ती काय दर्शवते?", a: "Open व Close जवळपास सारखे असल्याने खरेदीदार व विक्रेते बरोबरीत असल्याची अनिश्चितता." }],
+                  chart: { title: "Support जवळ Hammer Entry → Target", yLabel: "Price (₹)", series: [{ label: "Price", color: "#34d399", points: [{ x: "Drop", y: 135 }, { x: "Supp", y: 120 }, { x: "Hammer", y: 122 }, { x: "Entry", y: 123 }, { x: "Target", y: 138 }] }] }
+                },
+                {
+                  id: "sw-4-6",
+                  title: "धडा ६ ते १०: Chart Patterns (Flag, Triangle, Rectangle, Cup & Handle, Double Bottom, H&S)",
+                  summary: "Continuation vs Reversal Patterns, Measured Move Target सूत्र, खरे vs खोटे Breakout आणि ७ पायऱ्या.",
+                  analogy: "वाढत्या कलात भाव थोडा थांबून विश्रांती घेतो तेव्हा Flag किंवा Triangle सारखे Continuation Pattern बनतात.",
+                  rules: [
+                    "Bullish Target (Measured Move) = Breakout पातळी + Pattern ची उंची.",
+                    "खऱ्या Breakout साठी सीमा रेषेच्या वर Close, वाढलेला Volume (≥1.5x) आणि मजबूत Bullish मेणबत्ती हवी.",
+                    "Double Bottom (W) व Inverse H&S तेजीचे, तर Double Top (M) व H&S मंदीचे संकेत देतात."
+                  ],
+                  table: {
+                    headers: ["Chart Pattern", "गट", "Target सूत्र"],
+                    rows: [
+                      ["Bull Flag / Pennant", "Continuation", "Breakout + Flagpole उंची"],
+                      ["Ascending Triangle / Rectangle / Cup & Handle", "Continuation", "Breakout + Pattern उंची"],
+                      ["Double Bottom / Inverse H&S", "Bullish Reversal", "Neckline + Pattern उंची"]
+                    ]
+                  },
+                  formula: "Target = Breakout Level + Pattern Height",
+                  example: "Ascending Triangle Resistance ₹120, तळ ₹102 (उंची ₹18); Entry ₹121, SL ₹115 → Target = 120 + 18 = ₹138 (R:R = 1:2.83).",
+                  warning: "खोटे breakout होऊन भाव परत पट्ट्यात आल्यास Stop-loss काटेकोर पाळा.",
+                  qa: [{ q: "Cup and Handle मध्ये Cup चा आकार कसा असावा?", a: "तीक्ष्ण V आकाराऐवजी गोलाकार U आकाराचा आणि Handle उथळ असावा." }],
+                  chart: { title: "Ascending Triangle Breakout (₹120 → ₹138)", yLabel: "Price (₹)", series: [{ label: "Price", color: "#38bdf8", points: [{ x: "L1", y: 102 }, { x: "R1", y: 120 }, { x: "L2", y: 109 }, { x: "R2", y: 120 }, { x: "BO", y: 121 }, { x: "Target", y: 138 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p5",
+              title: "भाग ५: Indicators (Swing Trading)",
+              desc: "Moving Averages (20/50/200), RSI, MACD, Volume Indicators आणि तीन थरांची Confluence पद्धत.",
+              lessons: [
+                {
+                  id: "sw-5-1",
+                  title: "धडा १ ते १०: Moving Averages, RSI, MACD व Confluence वापर",
+                  summary: "Trend, Momentum व Volume या तीन थरांतून मर्यादित Indicators वापरून अचूक निर्णय घेणे.",
+                  analogy: "Indicator हा गाडीचा स्पीडोमीटर आहे — रस्ता (Price Structure) समोर पाहून स्पीडोमीटरचा संदर्भ घ्यावा.",
+                  rules: [
+                    "चार्टवर 2–3 पूरक साधने (उदा. 20/50 EMA, RSI, Volume) पुरेशी; जास्त indicators गोंधळ करतात.",
+                    "Uptrend मध्ये RSI 40–50 जवळून वर वळणे आणि 20/50 EMA आधार देणे चांगले संकेत मानतात.",
+                    "Sideways बाजारात Moving Average आणि MACD crossovers खोटे संकेत देऊ शकतात."
+                  ],
+                  table: {
+                    headers: ["थर", "साधन", "तपासणी"],
+                    rows: [
+                      ["1. कल", "20 EMA, 50 EMA, 200 SMA", "भाव व MA वरच्या दिशेने आहेत का?"],
+                      ["2. गती", "RSI (14) किंवा MACD", "Pullback संपून गती परत येत आहे का?"],
+                      ["3. पुष्टी", "Candlestick + Volume", "Support वर Bullish candle व volume आहे का?"]
+                    ]
+                  },
+                  formula: "Confluence = Trend Alignment + Momentum Turn + Price/Volume Trigger",
+                  example: "200 SMA वर असलेल्या शेअरमध्ये 20 EMA जवळ pullback, RSI ~46 वरून वळण व वाढलेला volume मिळाल्यास setup मजबूत होतो.",
+                  warning: "फक्त RSI 70 वर गेला म्हणून विक्री किंवा फक्त indicator पाहून stop-loss शिवाय खरेदी करू नका.",
+                  qa: [{ q: "Lagging indicator म्हणजे काय?", a: "मागील भावांवर गणित आधारित असल्याने भावाच्या हालचालीनंतर संकेत देणारे साधन." }],
+                  chart: { title: "Price vs 20 EMA & 50 EMA Pullback", yLabel: "Price (₹)", series: [{ label: "Price", color: "#38bdf8", points: [{ x: "1", y: 120 }, { x: "2", y: 132 }, { x: "3", y: 127 }, { x: "4", y: 138 }, { x: "5", y: 145 }] }, { label: "20 EMA", color: "#34d399", points: [{ x: "1", y: 118 }, { x: "2", y: 126 }, { x: "3", y: 126.5 }, { x: "4", y: 131 }, { x: "5", y: 137 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p6",
+              title: "भाग ६: स्टॉक निवड (Stock Selection)",
+              desc: "Liquidity फिल्टर, Screener स्कॅन, Sector Rotation, Relative Strength (RS), Breakout vs Pullback Setup व Watchlist.",
+              lessons: [
+                {
+                  id: "sw-6-1",
+                  title: "धडा १ ते १०: Top-Down स्टॉक निवड, Sector Strength, RS आणि Breakout/Pullback Setups",
+                  summary: "Nifty → Sector → Stock क्रम, उलाढाल निकष, Relative Strength आणि A/B Watchlist वर्गीकरण.",
+                  analogy: "हजारो शेअर्समधून चाळणी (Funnel) लावून फक्त निकषांत बसणारे 10–15 उत्तम शेअर्स Watchlist मध्ये ठेवा.",
+                  rules: [
+                    "आधी Nifty चा कल, मग मजबूत 2–3 Sectors आणि नंतर त्यातील मजबूत Relative Strength शेअर्स निवडा.",
+                    "कमी liquidity व ASM/GSM निगराणी यादीतील शेअर्स तसेच निकालाच्या आधी 5–7 दिवस नवीन ट्रेड टाळा.",
+                    "Pullback Setup मध्ये Stop-loss जवळ राहतो आणि Risk:Reward सहसा अधिक चांगला मिळतो."
+                  ],
+                  table: {
+                    headers: ["Setup प्रकार", "Entry वेळ", "Stop-Loss अंतर"],
+                    rows: [
+                      ["Breakout Setup", "घट्ट Base तोडून जास्त Volume ने Close झाल्यावर", "तुलनेने जास्त"],
+                      ["Pullback Setup", "Uptrend मध्ये 20/50 EMA किंवा जुन्या Resistance जवळ वळल्यावर", "तुलनेने कमी (चांगला R:R)"]
+                    ]
+                  },
+                  formula: "Relative Strength Ratio = Stock Price ÷ Nifty Price",
+                  example: "3 महिन्यांत Nifty +6% आणि Stock A +24% वाढला तर Stock A बाजारापेक्षा +18 टक्के गुण पुढे आहे.",
+                  warning: "सोशल मीडियावर अचानक प्रचार होणाऱ्या आणि सतत circuit लागणाऱ्या शेअर्सपासून दूर राहा.",
+                  qa: [{ q: "Pullback Setup नवशिक्यांसाठी का सोयीचा असतो?", a: "त्यात Stop-loss आधाराजवळ ठेवता येतो आणि Risk:Reward गुणोत्तर अधिक चांगले मिळते." }],
+                  chart: { title: "Sector A vs Nifty Relative Strength", yLabel: "Index (Base 100)", series: [{ label: "Strong Sector", color: "#34d399", points: [{ x: "M1", y: 100 }, { x: "M2", y: 112 }, { x: "M3", y: 124 }, { x: "M4", y: 136 }] }, { label: "Nifty 50", color: "#94a3b8", points: [{ x: "M1", y: 100 }, { x: "M2", y: 103 }, { x: "M3", y: 105 }, { x: "M4", y: 108 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p7",
+              title: "भाग ७: Entry, Exit आणि Stop-loss",
+              desc: "Trade Plan चे ४ आधारस्तंभ, 1R संकल्पना, Entry पद्धती, Structural & ATR Stop-loss, Partial Booking व Trailing Stop.",
+              lessons: [
+                {
+                  id: "sw-7-1",
+                  title: "धडा १ ते १०: Entry, Stop-loss, Target, Trailing Stop आणि Position Sizing",
+                  summary: "Stop-loss आधी ठरवणे, GTT ऑर्डर, Chasing टाळणे, 2R वर Partial Booking, Trailing Stop आणि Time Stop.",
+                  analogy: "Stop-loss हा गाडीचा Seat Belt आहे — अपघात टाळत नाही पण अपघात झाल्यावर तुमचे भांडवल वाचवतो.",
+                  rules: [
+                    "निर्णयांचा क्रम: Stop-loss → Entry → Target → Risk:Reward (≥ 1:2) → Position Size → ऑर्डर.",
+                    "Stop-loss फक्त वर (Trailing) सरकवा, कधीही खाली हलवू नका; Averaging Down कधीही करू नका.",
+                    "2R वर अर्धा नफा घेऊन Stop-loss Entry वर आणल्यास ट्रेड जोखीममुक्त होतो."
+                  ],
+                  table: {
+                    headers: ["Trailing पद्धत", "कसे काम करते?"],
+                    rows: [
+                      ["Swing Low", "प्रत्येक नवीन Swing Low च्या थोडा खाली Stop वर आणणे"],
+                      ["20 EMA Close", "भाव 20 EMA च्या खाली Close झाल्यावर बाहेर पडणे"],
+                      ["ATR (Chandelier)", "सर्वोच्च भाव − (2.5 ते 3) × ATR"]
+                    ]
+                  },
+                  formula: "R-Multiple = Realized P/L (₹) ÷ Initial Planned Risk (1R)",
+                  example: "Entry ₹200, SL ₹191 (1R = ₹9, 111 शेअर्स): ₹218 (2R) वर 55 शेअर्स विकून SL ₹200 केला व उरलेले ₹232.7 वर trailing ने विकले → +2.82R नफा.",
+                  warning: "योजनेपेक्षा भाव खूप Gap Up उघडल्यास पाठलाग (Chasing) करू नका; R:R बिघडतो.",
+                  qa: [{ q: "Time Stop म्हणजे काय?", a: "Entry नंतर 10–15 ट्रेडिंग दिवसांत अपेक्षित हालचाल न झाल्यास भांडवल मोकळे करण्यासाठी बाहेर पडणे." }],
+                  chart: { title: "Trailing Stop Step-Up (ABC Ltd)", yLabel: "Price (₹)", series: [{ label: "Price", color: "#38bdf8", points: [{ x: "Entry", y: 200 }, { x: "2R", y: 218 }, { x: "Peak", y: 245 }, { x: "Exit", y: 232.7 }] }, { label: "Trailing SL", color: "#34d399", points: [{ x: "Entry", y: 191 }, { x: "2R", y: 200 }, { x: "Peak", y: 229.8 }, { x: "Exit", y: 232.7 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p8",
+              title: "भाग ८: रिस्क मॅनेजमेंट (Risk Management)",
+              desc: "तोटा भरून काढण्याचे गणित, 1%/2% नियम, Position & Sector Cap, Portfolio Heat आणि Drawdown Ladder.",
+              lessons: [
+                {
+                  id: "sw-8-1",
+                  title: "धडा १ ते १०: 1% नियम, Portfolio Heat, Drawdown Ladder आणि Risk Rulebook",
+                  summary: "असममित Drawdown गणित, एका शेअर/क्षेत्राची कमाल मर्यादा, Portfolio Heat आणि Drawdown शिडी.",
+                  analogy: "50% तोटा झाल्यावर मूळ भांडवलावर येण्यासाठी 100% नफा लागतो — म्हणून मोठे तोटे टाळणे हाच पहिला नियम आहे.",
+                  rules: [
+                    "प्रति ट्रेड जोखीम 0.5% ते 1% ठेवा; एका शेअरमध्ये 20–25% आणि एका क्षेत्रात 30% (कमाल 2 ट्रेड) मर्यादा पाळा.",
+                    "Portfolio Heat (सर्व खुल्या ट्रेडची एकत्रित जोखीम) साधारण 4% ते 6% च्या आत ठेवा.",
+                    "Drawdown Ladder: 5% घसरणीवर जोखीम निम्मी, 8% वर 1 आठवडा विश्रांती, 12% वर खरे ट्रेडिंग थांबवा."
+                  ],
+                  table: {
+                    headers: ["Drawdown %", "मूळ भांडवलावर येण्यासाठी हवा नफा %"],
+                    rows: [
+                      ["10%", "11.1%"],
+                      ["20%", "25.0%"],
+                      ["50%", "100.0%"]
+                    ]
+                  },
+                  formula: "Required Gain % = [1 ÷ (1 − Drawdown)] − 1",
+                  example: "भांडवल ₹2,00,000 वर 1% जोखीम = ₹2,000; जर 3 ट्रेड मिळून ₹3,750 जोखीम उघडी असेल तर Portfolio Heat = 1.88%.",
+                  warning: "सलग तोटे आल्यावर नुकसान भरून काढण्यासाठी जोखीम कधीही वाढवू नका; उलट आकार कमी करा.",
+                  qa: [{ q: "Stop-loss Entry वर आणल्यावर Portfolio Heat वर काय परिणाम होतो?", a: "त्या ट्रेडची सध्याची जोखीम शून्य होते आणि नवीन ट्रेडसाठी जागा मोकळी होते." }],
+                  chart: { title: "Drawdown vs Recovery Gain Needed (%)", yLabel: "Gain %", series: [{ label: "Gain Needed %", color: "#f87171", points: [{ x: "10%", y: 11.1 }, { x: "20%", y: 25.0 }, { x: "30%", y: 42.9 }, { x: "50%", y: 100.0 }] }] }
+                }
+              ]
+            },
+            {
+              id: "sw-p9",
+              title: "भाग ९: ट्रेडिंग मानसशास्त्र (Trading Psychology)",
+              desc: "भीती, लोभ, FOMO, Revenge Trading, संज्ञानात्मक पूर्वग्रह, Pareto चूक विश्लेषण, आरोग्य व मानसिकता.",
+              lessons: [
+                {
+                  id: "sw-9-1",
+                  title: "धडा १ ते १०: भीती, लोभ, FOMO, Revenge Trading, पूर्वग्रह व जर्नल शिस्त",
+                  summary: "Discipline Gap, Loss Aversion, 'जर... तर...' योजना, Mistake Codes (M1–M8), Pareto आणि निर्णय विरुद्ध निकाल.",
+                  analogy: "इच्छाशक्ती दिवसभरात थकते, पण लिखित व्यवस्था (GTT, Checklist, 'जर... तर...') कधीही थकत नाही.",
+                  rules: [
+                    "निर्णय चांगला की वाईट हे निकालावरून नाही, तर नियम पाळले का यावरून ठरवा.",
+                    "सलग 2 तोट्यांनंतर 1 दिवस आणि 3 तोट्यांनंतर 2 दिवस विश्रांती घेऊन जर्नल तपासा.",
+                    "Pareto तत्त्व: सर्वात जास्त नुकसान करणाऱ्या पहिल्या 1–2 चुकांवर (M1–M8) आधी काम करा."
+                  ],
+                  table: {
+                    headers: ["पूर्वग्रह / भावना", "नियमाने उपाय"],
+                    rows: [
+                      ["Loss Aversion / Disposition", "आधी लावलेला GTT Stop-loss आणि Trailing Stop"],
+                      ["FOMO / Chasing", "Risk:Reward पुन्हा तपासा; < 1:2 असेल तर सोडा"],
+                      ["Revenge Trading", "2/3 तोट्यांनंतर सक्तीची विश्रांती व जोखीम स्थिर"]
+                    ]
+                  },
+                  formula: "Rule Adherence % = (Trades Following All Rules ÷ Total Trades) × 100",
+                  example: "10 setups वर योजना पाळली असती तर +6.3R मिळाले असते, पण भावनिक चुकांनी −0.8R झाले → Discipline Gap = 7.1R.",
+                  warning: "ट्रेडिंगसाठी कधीही कर्ज घेऊ नका आणि झोप/आरोग्य बिघडत असल्यास थांबून तज्ज्ञ किंवा Tele-MANAS (14416) ची मदत घ्या.",
+                  qa: [{ q: "Rule Adherence % चे ध्येय किती असावे?", a: "पहिल्या 6 ते 12 महिन्यांत 90% पेक्षा जास्त." }],
+                  chart: { title: "Plan R vs Actual R (Discipline Gap)", yLabel: "R-Multiple", series: [{ label: "Plan R", color: "#34d399", points: [{ x: "T1", y: 2.0 }, { x: "T2", y: -1.0 }, { x: "T3", y: 2.5 }, { x: "T4", y: 3.0 }, { x: "T5", y: 1.8 }] }, { label: "Actual R", color: "#f87171", points: [{ x: "T1", y: 0.7 }, { x: "T2", y: -1.7 }, { x: "T3", y: 2.5 }, { x: "T4", y: 1.2 }, { x: "T5", y: 0.0 }] }] }
+                }
+              ]
+            }
+          ]
+        }
+      };
+
+      function getPart(courseId, partId) {
+        const c = COURSES[courseId];
+        return c ? c.parts.find(p => p.id === partId) : null;
+      }
+
+      function getLesson(courseId, partId, lessonId) {
+        const p = getPart(courseId, partId);
+        return p ? p.lessons.find(l => l.id === lessonId) : null;
+      }
+
+      function totalLessonsCount(courseId) {
+        const c = COURSES[courseId];
+        if (!c) return 0;
+        return c.parts.reduce((acc, p) => acc + p.lessons.length, 0);
+      }
+
+      function completedLessonsCount(courseId) {
+        const c = COURSES[courseId];
+        if (!c) return 0;
+        let done = 0;
+        c.parts.forEach(p => p.lessons.forEach(l => {
+          if (state.completedLessons[l.id]) done++;
+        }));
+        return done;
+      }
+
+      function toggleMenu(force) {
+        const el = document.getElementById("threeDotMenu");
+        if (!el) return;
+        if (typeof force === "boolean") el.classList.toggle("open", force);
+        else el.classList.toggle("open");
+      }
+
+      function normCDF(x) {
+        const t = 1 / (1 + 0.2316419 * Math.abs(x));
+        const d = 0.3989423 * Math.exp(-x * x / 2);
+        const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+        return x >= 0 ? 1 - p : p;
+      }
+
+      function bsPrice(S, K, days, ivPct, rPct = 0) {
+        const T = Math.max(days, 0.001) / 365;
+        const v = Math.max(ivPct, 0.1) / 100;
+        const r = rPct / 100;
+        const sqrtT = Math.sqrt(T);
+        const d1 = (Math.log(S / K) + (r + 0.5 * v * v) * T) / (v * sqrtT);
+        const d2 = d1 - v * sqrtT;
+        const call = S * normCDF(d1) - K * Math.exp(-r * T) * normCDF(d2);
+        const put = K * Math.exp(-r * T) * normCDF(-d2) - S * normCDF(-d1);
+        const deltaCall = normCDF(d1);
+        const deltaPut = deltaCall - 1;
+        const gamma = (Math.exp(-d1 * d1 / 2) / Math.sqrt(2 * Math.PI)) / (S * v * sqrtT);
+        const vegaPerPct = (S * (Math.exp(-d1 * d1 / 2) / Math.sqrt(2 * Math.PI)) * sqrtT) / 100;
+        const thetaCallDay = (-(S * (Math.exp(-d1 * d1 / 2) / Math.sqrt(2 * Math.PI)) * v) / (2 * sqrtT) - r * K * Math.exp(-r * T) * normCDF(d2)) / 365;
+        return { call, put, deltaCall, deltaPut, gamma, vegaPerPct, thetaCallDay };
+      }
+
+      function renderHome() {
+        const optDone = completedLessonsCount("options");
+        const optTotal = totalLessonsCount("options");
+        const optPct = optTotal ? Math.round((optDone / optTotal) * 100) : 0;
+
+        const swDone = completedLessonsCount("swing");
+        const swTotal = totalLessonsCount("swing");
+        const swPct = swTotal ? Math.round((swDone / swTotal) * 100) : 0;
+
+        activeChartConfig = null;
+
+        return `
+          <div class="home-stack">
+            <div class="course-card opt" data-action="open-course" data-course="options">
+              <div style="flex:1;">
+                <span class="badge badge-opt">OPTIONS COURSE · LEVELS 1–15</span>
+                <h2 style="font-size:1.28rem;margin-bottom:4px;">📊 Options Trading Mastery (भाग १ ते १०)</h2>
+                <p class="muted">पाया, Greeks, Technical Analysis (MA, VWAP, RSI, MACD), Option Chain, IV, 21 Strategies, Futures, Risk, Psychology व Roadmap.</p>
+                <div style="margin-top:8px;font-size:0.84rem;font-weight:800;color:var(--opt);">प्रगती: ${optDone} / ${optTotal} धडे पूर्ण (${optPct}%)</div>
+                <div class="progress-track"><div class="progress-fill-opt" style="width:${optPct}%;"></div></div>
+              </div>
+              <div style="font-size:1.6rem;color:var(--opt);font-weight:800;">›</div>
+            </div>
+
+            <div class="course-card swing" data-action="open-course" data-course="swing">
+              <div style="flex:1;">
+                <span class="badge badge-swing">SWING COURSE · PARTS 1–9</span>
+                <h2 style="font-size:1.28rem;margin-bottom:4px;">📈 Swing Trading Mastery (भाग १ ते ९ · संपूर्ण मराठी कोर्स)</h2>
+                <p class="muted">शेअर बाजार मूलतत्त्वे, स्विंग परिचय, चार्ट वाचन, Candlestick व चार्ट पॅटर्न, Indicators, स्टॉक निवड, Entry/Exit, Risk व मानसशास्त्र.</p>
+                <div style="margin-top:8px;font-size:0.84rem;font-weight:800;color:var(--swing);">प्रगती: ${swDone} / ${swTotal} धडे पूर्ण (${swPct}%)</div>
+                <div class="progress-track"><div class="progress-fill-swing" style="width:${swPct}%;"></div></div>
+              </div>
+              <div style="font-size:1.6rem;color:var(--swing);font-weight:800;">›</div>
+            </div>
+
+            <div class="calc-card" data-action="go-calc">
+              <div style="flex:1;">
+                <span class="badge badge-calc">CALCULATORS</span>
+                <h3 style="font-size:1.15rem;margin-bottom:2px;">🧮 Live Calculators</h3>
+                <p class="muted">Swing 1% Risk & R:R · Black-Scholes & Greeks · Strategy Payoff & Breakeven</p>
+              </div>
+              <div style="font-size:1.5rem;color:var(--calc);font-weight:800;">›</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCourse() {
+        const course = COURSES[state.selectedCourse];
+        if (!course) return renderHome();
+        activeChartConfig = null;
+        return `
+          <div class="breadcrumb">
+            <button data-action="go-home">🏠 Home</button>
+            <span>/</span>
+            <strong>${course.title}</strong>
+          </div>
+          <div class="card">
+            <span class="badge ${course.id === "options" ? "badge-opt" : "badge-swing"}">${course.badge}</span>
+            <h2 style="font-size:1.3rem;">${course.title}</h2>
+            <p class="muted" style="margin-bottom:14px;">${course.subtitle}</p>
+            <div class="grid-2">
+              ${course.parts.map(p => {
+                const pDone = p.lessons.filter(l => state.completedLessons[l.id]).length;
+                return `
+                  <div class="part-box" data-action="open-part" data-course="${course.id}" data-part="${p.id}">
+                    <div style="font-weight:800;font-size:1rem;margin-bottom:4px;">${p.title}</div>
+                    <p class="muted" style="margin-bottom:8px;">${p.desc}</p>
+                    <div style="font-size:0.8rem;font-weight:800;color:${course.id === "options" ? "var(--opt)" : "var(--swing)"};">
+                      ${p.lessons.length} धडे · ${pDone}/${p.lessons.length} पूर्ण
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPart() {
+        const course = COURSES[state.selectedCourse];
+        const part = getPart(state.selectedCourse, state.selectedPartId);
+        if (!course || !part) return renderCourse();
+        activeChartConfig = null;
+        return `
+          <div class="breadcrumb">
+            <button data-action="go-home">🏠 Home</button>
+            <span>/</span>
+            <button data-action="open-course" data-course="${course.id}">${course.title}</button>
+            <span>/</span>
+            <strong>${part.title}</strong>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.25rem;margin-bottom:4px;">${part.title}</h2>
+            <p class="muted" style="margin-bottom:14px;">${part.desc}</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${part.lessons.map((l, idx) => {
+                const isDone = !!state.completedLessons[l.id];
+                return `
+                  <div class="lesson-box" data-action="open-lesson" data-course="${course.id}" data-part="${part.id}" data-lesson="${l.id}">
+                    <div class="row-flex">
+                      <div style="font-weight:800;font-size:0.98rem;">${idx + 1}. ${l.title}</div>
+                      <span class="badge ${isDone ? "badge-swing" : "badge-opt"}">${isDone ? "✓ पूर्ण" : "वाचा"}</span>
+                    </div>
+                    <p class="muted" style="margin-top:4px;">${l.summary}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLesson() {
+        const course = COURSES[state.selectedCourse];
+        const part = getPart(state.selectedCourse, state.selectedPartId);
+        const lesson = getLesson(state.selectedCourse, state.selectedPartId, state.selectedLessonId);
+        if (!course || !part || !lesson) return renderPart();
+
+        const idx = part.lessons.findIndex(l => l.id === lesson.id);
+        const prevLesson = idx > 0 ? part.lessons[idx - 1] : null;
+        const nextLesson = idx < part.lessons.length - 1 ? part.lessons[idx + 1] : null;
+        const isDone = !!state.completedLessons[lesson.id];
+
+        activeChartConfig = lesson.chart ? { id: "lessonCanvas", cfg: lesson.chart } : null;
+
+        return `
+          <div class="breadcrumb">
+            <button data-action="go-home">🏠 Home</button>
+            <span>/</span>
+            <button data-action="open-course" data-course="${course.id}">${course.id === "options" ? "Options" : "Swing"}</button>
+            <span>/</span>
+            <button data-action="open-part" data-course="${course.id}" data-part="${part.id}">${part.title}</button>
+          </div>
+
+          <div class="card">
+            <div class="row-flex" style="margin-bottom:10px;">
+              <span class="badge ${course.id === "options" ? "badge-opt" : "badge-swing"}">${part.title}</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-light" data-action="quick-note" data-title="${lesson.title.replace(/"/g, "&quot;")}" data-tag="${course.id === "options" ? "Options" : "Swing"}">📝 Quick Note</button>
+                <button class="btn ${isDone ? "btn-swing" : "btn-light"}" data-action="toggle-complete" data-lesson="${lesson.id}">
+                  ${isDone ? "✓ पूर्ण झाले" : "○ पूर्ण म्हणून खूण करा"}
+                </button>
+              </div>
+            </div>
+            <h1 style="font-size:1.35rem;margin-bottom:6px;">${lesson.title}</h1>
+            <p class="muted">${lesson.summary}</p>
+
+            ${lesson.chart ? `
+              <div class="chart-wrap">
+                <div class="chart-title">${lesson.chart.title} (${lesson.chart.yLabel})</div>
+                <canvas id="lessonCanvas" class="chart-canvas"></canvas>
+              </div>
+            ` : ""}
+
+            <div class="callout amber">
+              <strong>💡 दैनंदिन उदाहरण / संकल्पना:</strong>
+              <p style="margin-top:4px;">${lesson.analogy}</p>
+            </div>
+
+            <div style="margin:14px 0;">
+              <h3 style="font-size:1.02rem;margin-bottom:6px;">📌 महत्त्वाचे नियम व मुद्दे</h3>
+              <ul style="padding-left:20px;">
+                ${lesson.rules.map(r => `<li style="margin-bottom:5px;">${r}</li>`).join("")}
+              </ul>
+            </div>
+
+            ${lesson.table ? `
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead><tr>${lesson.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                  <tbody>${lesson.table.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+                </table>
+              </div>
+            ` : ""}
+
+            <div class="callout">
+              <strong>📐 सूत्र (Formula):</strong> <code>${lesson.formula}</code>
+              <p style="margin-top:6px;"><strong>सोडवलेले उदाहरण:</strong> ${lesson.example}</p>
+            </div>
+
+            <div class="callout red">
+              <strong>⚠️ सावधगिरी / जोखीम:</strong>
+              <p style="margin-top:4px;">${lesson.warning}</p>
+            </div>
+
+            <div class="callout green">
+              <strong>❓ स्वयं-चाचणी प्रश्नोत्तरे:</strong>
+              ${lesson.qa.map(item => `
+                <p style="margin-top:6px;"><strong>प्र:</strong> ${item.q}<br/><strong>उ:</strong> ${item.a}</p>
+              `).join("")}
+            </div>
+
+            <div class="row-flex" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+              ${prevLesson
+                ? `<button class="btn btn-light" data-action="open-lesson" data-course="${course.id}" data-part="${part.id}" data-lesson="${prevLesson.id}">← मागील धडा</button>`
+                : `<span></span>`}
+              ${nextLesson
+                ? `<button class="btn btn-primary" data-action="open-lesson" data-course="${course.id}" data-part="${part.id}" data-lesson="${nextLesson.id}">पुढील धडा →</button>`
+                : `<button class="btn btn-swing" data-action="open-part" data-course="${course.id}" data-part="${part.id}">भागाकडे परत ✓</button>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCalc() {
+        activeChartConfig = null;
+        return `
+          <div class="breadcrumb">
+            <button data-action="go-home">🏠 Home</button>
+            <span>/</span>
+            <strong>Live Calculators</strong>
+          </div>
+          <div class="card">
+            <div class="row-flex" style="margin-bottom:14px;">
+              <h2 style="font-size:1.25rem;">🧮 Live Calculators</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn ${state.calcTab === "swing" ? "btn-swing" : "btn-light"}" data-action="calc-tab" data-tab="swing">Swing 1% Risk</button>
+                <button class="btn ${state.calcTab === "bs" ? "btn-primary" : "btn-light"}" data-action="calc-tab" data-tab="bs">Black-Scholes & Greeks</button>
+                <button class="btn ${state.calcTab === "payoff" ? "btn-calc" : "btn-light"}" data-action="calc-tab" data-tab="payoff">Payoff & Breakeven</button>
+              </div>
+            </div>
+
+            ${state.calcTab === "swing" ? `
+              <div class="grid-2">
+                <div class="field"><label>एकूण भांडवल (₹)</label><input type="number" id="swCap" value="100000" /></div>
+                <div class="field"><label>जोखीम % (उदा. 1)</label><input type="number" id="swRiskPct" step="0.1" value="1" /></div>
+                <div class="field"><label>Entry भाव (₹)</label><input type="number" id="swEntry" value="500" /></div>
+                <div class="field"><label>Stop-Loss भाव (₹)</label><input type="number" id="swSL" value="480" /></div>
+                <div class="field"><label>Target भाव (₹)</label><input type="number" id="swTarget" value="550" /></div>
+              </div>
+              <button class="btn btn-swing" data-action="run-swing-calc">गणित काढा</button>
+              <div id="swCalcOut" class="callout green" style="margin-top:12px;"></div>
+            ` : ""}
+
+            ${state.calcTab === "bs" ? `
+              <div class="grid-2">
+                <div class="field"><label>Spot (S)</label><input type="number" id="bsSpot" value="25000" /></div>
+                <div class="field"><label>Strike (K)</label><input type="number" id="bsStrike" value="25000" /></div>
+                <div class="field"><label>उरलेले दिवस</label><input type="number" id="bsDays" value="7" /></div>
+                <div class="field"><label>IV (%)</label><input type="number" id="bsIV" step="0.5" value="14" /></div>
+                <div class="field"><label>Lot Size</label><input type="number" id="bsLot" value="75" /></div>
+              </div>
+              <button class="btn btn-primary" data-action="run-bs-calc">Greeks मोजा</button>
+              <div id="bsCalcOut" class="callout" style="margin-top:12px;"></div>
+            ` : ""}
+
+            ${state.calcTab === "payoff" ? `
+              <div class="grid-2">
+                <div class="field">
+                  <label>Strategy / Position प्रकार</label>
+                  <select id="poType">
+                    <option value="long_call">Long Call</option>
+                    <option value="short_call">Short Call</option>
+                    <option value="long_put">Long Put</option>
+                    <option value="short_put">Short Put</option>
+                    <option value="bull_call">Bull Call Spread (200 width, Net Debit)</option>
+                    <option value="straddle">Long Straddle (Call + Put Premium)</option>
+                    <option value="iron_condor">Short Iron Condor (200 wing, Net Credit)</option>
+                  </select>
+                </div>
+                <div class="field"><label>Main / ATM Strike</label><input type="number" id="poStrike" value="25000" /></div>
+                <div class="field"><label>Net Premium (₹/unit)</label><input type="number" id="poPrem" value="190" /></div>
+                <div class="field"><label>Expiry Spot (₹)</label><input type="number" id="poSpot" value="25250" /></div>
+                <div class="field"><label>Lot Size</label><input type="number" id="poLot" value="75" /></div>
+              </div>
+              <button class="btn btn-calc" data-action="run-po-calc">Payoff मोजा</button>
+              <div id="poCalcOut" class="callout amber" style="margin-top:12px;"></div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function computeSwingCalc() {
+        const out = document.getElementById("swCalcOut");
+        if (!out) return;
+        const cap = parseFloat(document.getElementById("swCap").value) || 0;
+        const rPct = parseFloat(document.getElementById("swRiskPct").value) || 0;
+        const entry = parseFloat(document.getElementById("swEntry").value) || 0;
+        const sl = parseFloat(document.getElementById("swSL").value) || 0;
+        const target = parseFloat(document.getElementById("swTarget").value) || 0;
+        const riskAmt = cap * (rPct / 100);
+        const perShareRisk = Math.max(entry - sl, 0.01);
+        const shares = Math.floor(riskAmt / perShareRisk);
+        const rewardPerShare = Math.max(target - entry, 0);
+        const rr = rewardPerShare / perShareRisk;
+        out.innerHTML = `
+          <strong>निकाल:</strong> जोखीम रक्कम = ₹${riskAmt.toFixed(0)} | प्रति शेअर जोखीम = ₹${perShareRisk.toFixed(2)} |
+          <strong>योग्य शेअर्स = ${shares}</strong> (गुंतवणूक ≈ ₹${(shares * entry).toFixed(0)}) | <strong>R:R = 1 : ${rr.toFixed(2)}</strong>
+        `;
+      }
+
+      function computeBSCalc() {
+        const out = document.getElementById("bsCalcOut");
+        if (!out) return;
+        const S = parseFloat(document.getElementById("bsSpot").value) || 25000;
+        const K = parseFloat(document.getElementById("bsStrike").value) || 25000;
+        const days = parseFloat(document.getElementById("bsDays").value) || 7;
+        const iv = parseFloat(document.getElementById("bsIV").value) || 14;
+        const lot = parseFloat(document.getElementById("bsLot").value) || 75;
+        const r = bsPrice(S, K, days, iv, 0);
+        out.innerHTML = `
+          <strong>Call Price:</strong> ₹${r.call.toFixed(2)} | <strong>Put Price:</strong> ₹${r.put.toFixed(2)}<br/>
+          <strong>Call Delta:</strong> ${r.deltaCall.toFixed(2)} | <strong>Put Delta:</strong> ${r.deltaPut.toFixed(2)} |
+          <strong>Gamma:</strong> ${r.gamma.toFixed(5)} | <strong>Theta/day:</strong> ₹${r.thetaCallDay.toFixed(2)} | <strong>Vega/1% IV:</strong> ₹${r.vegaPerPct.toFixed(2)}<br/>
+          <span class="muted">1 Lot (${lot} units) Call मूल्य ≈ ₹${(r.call * lot).toFixed(0)}</span>
+        `;
+      }
+
+      function computePOCalc() {
+        const out = document.getElementById("poCalcOut");
+        if (!out) return;
+        const type = document.getElementById("poType").value;
+        const K = parseFloat(document.getElementById("poStrike").value) || 25000;
+        const prem = parseFloat(document.getElementById("poPrem").value) || 190;
+        const spot = parseFloat(document.getElementById("poSpot").value) || 25000;
+        const lot = parseFloat(document.getElementById("poLot").value) || 75;
+
+        let pnlUnit = 0, beText = "";
+        if (type === "long_call") {
+          pnlUnit = Math.max(spot - K, 0) - prem;
+          beText = `Breakeven = ${K + prem}`;
+        } else if (type === "short_call") {
+          pnlUnit = prem - Math.max(spot - K, 0);
+          beText = `Breakeven = ${K + prem}`;
+        } else if (type === "long_put") {
+          pnlUnit = Math.max(K - spot, 0) - prem;
+          beText = `Breakeven = ${K - prem}`;
+        } else if (type === "short_put") {
+          pnlUnit = prem - Math.max(K - spot, 0);
+          beText = `Breakeven = ${K - prem}`;
+        } else if (type === "bull_call") {
+          const longLeg = Math.max(spot - K, 0);
+          const shortLeg = Math.max(spot - (K + 200), 0);
+          pnlUnit = (longLeg - shortLeg) - prem;
+          beText = `Bull Call Spread (200w) · Breakeven = ${K + prem}`;
+        } else if (type === "straddle") {
+          pnlUnit = Math.abs(spot - K) - prem;
+          beText = `Straddle Breakevens = ${K - prem} & ${K + prem}`;
+        } else {
+          const callLoss = Math.max(spot - (K + 200), 0) - Math.max(spot - (K + 400), 0);
+          const putLoss = Math.max((K - 200) - spot, 0) - Math.max((K - 400) - spot, 0);
+          pnlUnit = prem - callLoss - putLoss;
+          beText = `Iron Condor Breakevens = ${(K - 200) - prem} & ${(K + 200) + prem}`;
+        }
+        out.innerHTML = `
+          <strong>${beText}</strong> | Expiry P/L प्रति unit: <strong class="${pnlUnit >= 0 ? "pos" : "neg"}">₹${pnlUnit.toFixed(2)}</strong> |
+          एकूण (${lot} lot): <strong class="${pnlUnit >= 0 ? "pos" : "neg"}">₹${(pnlUnit * lot).toFixed(0)}</strong>
+        `;
+      }
+
+      function renderNotes() {
+        activeChartConfig = null;
+        const filtered = state.noteFilter === "All"
+          ? state.notes
+          : state.notes.filter(n => n.tag === state.noteFilter);
+
+        return `
+          <div class="breadcrumb">
+            <button data-action="go-home">🏠 Home</button>
+            <span>/</span>
+            <strong>Study Notes</strong>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.25rem;margin-bottom:12px;">📝 Study Notes</h2>
+            <div class="grid-2">
+              <div class="field"><label>शीर्षक (Title)</label><input type="text" id="noteTitle" placeholder="उदा. VWAP Pullback Rule" value="${(state._draftNoteTitle || "").replace(/"/g, "&quot;")}" /></div>
+              <div class="field">
+                <label>विभाग</label>
+                <select id="noteTag">
+                  <option value="General" ${state._draftNoteTag === "General" ? "selected" : ""}>General</option>
+                  <option value="Options" ${state._draftNoteTag === "Options" ? "selected" : ""}>Options</option>
+                  <option value="Swing" ${state._draftNoteTag === "Swing" ? "selected" : ""}>Swing</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>नोंद (Note)</label><textarea id="noteBody" rows="3" placeholder="तुमचे महत्त्वाचे मुद्दे येथे लिहा..."></textarea></div>
+            <button class="btn btn-primary" data-action="add-note">+ नोट जतन करा</button>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            ${["All", "General", "Options", "Swing"].map(tag => `
+              <button class="btn ${state.noteFilter === tag ? "btn-primary" : "btn-light"}" data-action="filter-notes" data-tag="${tag}">${tag}</button>
+            `).join("")}
+          </div>
+
+          ${filtered.length === 0 ? `<div class="card"><p class="muted">या विभागात अद्याप नोट नाही.</p></div>` : ""}
+          ${filtered.map(n => `
+            <div class="card">
+              <div class="row-flex">
+                <div>
+                  <span class="badge ${n.tag === "Swing" ? "badge-swing" : n.tag === "Options" ? "badge-opt" : "badge-calc"}">${n.tag}</span>
+                  <span class="muted" style="margin-left:6px;">${n.updatedAt || ""}</span>
+                  <h3 style="font-size:1.05rem;margin-top:2px;">${esc(n.title)}</h3>
+                </div>
+                <button class="btn btn-danger" data-action="delete-note" data-id="${n.id}">हटवा</button>
+              </div>
+              <p style="margin-top:8px;white-space:pre-line;">${esc(n.body)}</p>
+            </div>
+          `).join("")}
+        `;
+      }
+
+      function renderJournal() {
+        let netPnl = 0, wins = 0, closed = 0, grossWin = 0, grossLoss = 0, rulesOk = 0;
+        const eqPoints = [{ x: "Start", y: 0 }];
+
+        const ordered = state.trades.slice().reverse();
+        ordered.forEach((tr, i) => {
+          const pnl = tradePnl(tr);
+          netPnl += pnl;
+          closed++;
+          if (pnl > 0) { wins++; grossWin += pnl; }
+          else if (pnl < 0) { grossLoss += Math.abs(pnl); }
+          if (tr.rulesFollowed) rulesOk++;
+          eqPoints.push({ x: `T${i + 1}`, y: Math.round(netPnl) });
+        });
+
+        const winRate = closed ? ((wins / closed) * 100).toFixed(1) : "0.0";
+        const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? "∞" : "0.00");
+        const rulePct = closed ? ((rulesOk / closed) * 100).toFixed(0) : "0";
+
+        activeChartConfig = {
+          id: "journalCanvas",
+          cfg: {
+            title: "Cumulative P&L Curve",
+            yLabel: "Net ₹",
+            series: [{ label: "Cumulative P&L", color: "#34d399", points: eqPoints }]
+          }
+        };
+
+        return `
+          <div class="breadcrumb">
+            <button data-action="go-home">🏠 Home</button>
+            <span>/</span>
+            <strong>Trade Journal</strong>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="muted">Net P&L</div>
+              <div class="stat-val ${netPnl >= 0 ? "pos" : "neg"}">₹${netPnl.toFixed(0)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="muted">Win Rate</div>
+              <div class="stat-val">${winRate}%</div>
+            </div>
+            <div class="stat-box">
+              <div class="muted">Profit Factor</div>
+              <div class="stat-val">${pf}</div>
+            </div>
+            <div class="stat-box">
+              <div class="muted">नियम पालन</div>
+              <div class="stat-val">${rulePct}%</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-title">Cumulative P&L Curve (Net ₹)</div>
+            <canvas id="journalCanvas" class="chart-canvas"></canvas>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.08rem;margin-bottom:10px;">+ नवीन ट्रेड नोंदवा</h3>
+            <div class="grid-2">
+              <div class="field"><label>Symbol / Strike</label><input type="text" id="trSym" placeholder="उदा. NIFTY 25000 CE किंवा TCS" /></div>
+              <div class="field">
+                <label>कोर्स</label>
+                <select id="trCourse"><option value="Swing">Swing</option><option value="Options">Options</option></select>
+              </div>
+              <div class="field">
+                <label>Buy / Sell</label>
+                <select id="trSide"><option value="buy">Buy (Long)</option><option value="sell">Sell (Short)</option></select>
+              </div>
+              <div class="field"><label>Entry भाव</label><input type="number" id="trEntry" step="0.05" placeholder="0" /></div>
+              <div class="field"><label>Stop-Loss भाव</label><input type="number" id="trSL" step="0.05" placeholder="0" /></div>
+              <div class="field"><label>Exit भाव</label><input type="number" id="trExit" step="0.05" placeholder="0" /></div>
+              <div class="field"><label>Quantity / Units</label><input type="number" id="trQty" value="75" /></div>
+              <div class="field"><label>खर्च / Charges (₹)</label><input type="number" id="trChg" value="50" /></div>
+              <div class="field">
+                <label>नियम पाळले का?</label>
+                <select id="trRules"><option value="yes">हो (Yes)</option><option value="no">नाही (No)</option></select>
+              </div>
+            </div>
+            <div class="field"><label>नोंद / धडा</label><input type="text" id="trNotes" placeholder="Setup व शिकलेला मुद्दा..." /></div>
+            <div id="trErr" style="display:none;color:var(--danger);font-weight:700;font-size:0.88rem;margin-bottom:8px;">कृपया Symbol / Strike लिहा (उदा. NIFTY 25000 CE).</div>
+            <button class="btn btn-swing" data-action="add-trade">ट्रेड जतन करा</button>
+          </div>
+
+          ${state.trades.map(tr => {
+            const pnl = tradePnl(tr);
+            return `
+              <div class="card">
+                <div class="row-flex">
+                  <div>
+                    <span class="badge ${tr.course === "Options" ? "badge-opt" : "badge-swing"}">${tr.course}</span>
+                    <strong style="font-size:1rem;margin-left:6px;">${esc(tr.symbol)}</strong>
+                    <span class="muted"> · ${tr.date}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <strong class="${pnl >= 0 ? "pos" : "neg"}">${pnl >= 0 ? "+" : ""}₹${pnl.toFixed(0)}</strong>
+                    <button class="btn btn-danger" data-action="delete-trade" data-id="${tr.id}">हटवा</button>
+                  </div>
+                </div>
+                <p class="muted" style="margin-top:6px;">${tr.side === "sell" ? "Sell" : "Buy"} | Entry: ${tr.entry} | SL: ${tr.sl} | Exit: ${tr.exit} | Qty: ${tr.qty} | Rules: ${tr.rulesFollowed ? "Yes" : "No"}</p>
+                ${tr.notes ? `<p style="margin-top:4px;font-size:0.9rem;">${esc(tr.notes)}</p>` : ""}
+              </div>
+            `;
+          }).join("")}
+        `;
+      }
+
+      function render() {
+        const root = document.getElementById("appRoot");
+        if (!root) return;
+        let html = "";
+        if (state.view === "home") html = renderHome();
+        else if (state.view === "course") html = renderCourse();
+        else if (state.view === "part") html = renderPart();
+        else if (state.view === "lesson") html = renderLesson();
+        else if (state.view === "calc") html = renderCalc();
+        else if (state.view === "notes") html = renderNotes();
+        else if (state.view === "journal") html = renderJournal();
+        else html = renderHome();
+
+        root.innerHTML = html;
+
+        if (activeChartConfig) {
+          renderCanvasChart(activeChartConfig.id, activeChartConfig.cfg);
+        }
+
+        if (state.view === "calc") {
+          if (state.calcTab === "swing") computeSwingCalc();
+          if (state.calcTab === "bs") computeBSCalc();
+          if (state.calcTab === "payoff") computePOCalc();
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        if (activeChartConfig) {
+          renderCanvasChart(activeChartConfig.id, activeChartConfig.cfg);
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("threeDotMenu");
+        const actionEl = e.target.closest("[data-action]");
+        if (!actionEl) {
+          if (menu && menu.classList.contains("open")) menu.classList.remove("open");
+          return;
+        }
+
+        const action = actionEl.getAttribute("data-action");
+        if (action !== "toggle-menu") toggleMenu(false);
+
+        if (action === "toggle-menu") {
+          toggleMenu();
+        } else if (action === "go-home") {
+          state.view = "home";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "open-course") {
+          state.selectedCourse = actionEl.getAttribute("data-course");
+          state.view = "course";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "open-part") {
+          state.selectedCourse = actionEl.getAttribute("data-course");
+          state.selectedPartId = actionEl.getAttribute("data-part");
+          state.view = "part";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "open-lesson") {
+          state.selectedCourse = actionEl.getAttribute("data-course");
+          state.selectedPartId = actionEl.getAttribute("data-part");
+          state.selectedLessonId = actionEl.getAttribute("data-lesson");
+          state.view = "lesson";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "toggle-complete") {
+          const lid = actionEl.getAttribute("data-lesson");
+          state.completedLessons[lid] = !state.completedLessons[lid];
+          persist();
+          render();
+        } else if (action === "quick-note") {
+          state._draftNoteTitle = actionEl.getAttribute("data-title") || "";
+          state._draftNoteTag = actionEl.getAttribute("data-tag") || "General";
+          state.view = "notes";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "go-calc") {
+          state.view = "calc";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "calc-tab") {
+          state.calcTab = actionEl.getAttribute("data-tab");
+          persist();
+          render();
+        } else if (action === "run-swing-calc") {
+          computeSwingCalc();
+        } else if (action === "run-bs-calc") {
+          computeBSCalc();
+        } else if (action === "run-po-calc") {
+          computePOCalc();
+        } else if (action === "go-notes") {
+          state._draftNoteTitle = "";
+          state._draftNoteTag = "General";
+          state.view = "notes";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "filter-notes") {
+          state.noteFilter = actionEl.getAttribute("data-tag") || "All";
+          persist();
+          render();
+        } else if (action === "add-note") {
+          const t = (document.getElementById("noteTitle").value || "").trim();
+          const b = (document.getElementById("noteBody").value || "").trim();
+          const tag = document.getElementById("noteTag").value || "General";
+          if (!t && !b) return;
+          state.notes.unshift({
+            id: "n_" + Date.now(),
+            title: t || "Untitled Note",
+            tag,
+            body: b,
+            updatedAt: new Date().toISOString().slice(0, 10)
+          });
+          state._draftNoteTitle = "";
+          persist();
+          render();
+        } else if (action === "delete-note") {
+          const id = actionEl.getAttribute("data-id");
+          state.notes = state.notes.filter(n => n.id !== id);
+          persist();
+          render();
+        } else if (action === "go-journal") {
+          state.view = "journal";
+          persist();
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "add-trade") {
+          const sym = (document.getElementById("trSym").value || "").trim();
+          if (!sym) {
+            const err = document.getElementById("trErr");
+            if (err) err.style.display = "block";
+            document.getElementById("trSym").focus();
+            return;
+          }
+          const side = document.getElementById("trSide").value === "sell" ? "sell" : "buy";
+          const course = document.getElementById("trCourse").value || "Swing";
+          const entry = parseFloat(document.getElementById("trEntry").value) || 0;
+          const sl = parseFloat(document.getElementById("trSL").value) || 0;
+          const exit = parseFloat(document.getElementById("trExit").value) || 0;
+          const qty = parseFloat(document.getElementById("trQty").value) || 1;
+          const charges = parseFloat(document.getElementById("trChg").value) || 0;
+          const rulesFollowed = document.getElementById("trRules").value === "yes";
+          const notes = (document.getElementById("trNotes").value || "").trim();
+
+          state.trades.unshift({
+            id: "t_" + Date.now(),
+            date: new Date().toISOString().slice(0, 10),
+            course,
+            symbol: sym,
+            side,
+            entry,
+            sl,
+            exit,
+            qty,
+            charges,
+            rulesFollowed,
+            notes
+          });
+          persist();
+          render();
+        } else if (action === "delete-trade") {
+          const id = actionEl.getAttribute("data-id");
+          state.trades = state.trades.filter(t => t.id !== id);
+          persist();
+          render();
+        }
+      });
+
+      // Android back button: go one level up, exit only from Home
+      try {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && capApp.addListener) {
+          capApp.addListener("backButton", () => {
+            const up = { lesson: "part", part: "course", course: "home", calc: "home", notes: "home", journal: "home" };
+            if (state.view !== "home" && up[state.view]) {
+              state.view = up[state.view];
+              persist();
+              render();
+              window.scrollTo(0, 0);
+            } else if (capApp.exitApp) {
+              capApp.exitApp();
+            }
+          });
+        }
+      } catch (_) {}
+
+      window.onload = function () {
+        render();
+      };
+      render();
+    })();
+  </script>
+</body>
+</html>
